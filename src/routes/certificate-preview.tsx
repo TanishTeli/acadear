@@ -4,6 +4,7 @@ import { Printer, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Shell, PageHeader, Certificate, DemoNotice } from "@/components/gracademics/platform";
 import { pageHead } from "@/lib/demo-data";
+import { CertificateWriter } from "@/components/gracademics/certificate-writer";
 export const Route = createFileRoute("/certificate-preview")({
   head: () =>
     pageHead(
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/certificate-preview")({
 });
 function Preview() {
   const [type, setType] = useState("Achievement");
+  const [draft, setDraft] = useState<{ description: string; learner: string; course: string }>();
   return (
     <Shell>
       <PageHeader
@@ -31,6 +33,7 @@ function Preview() {
           verification QR or accreditation is fabricated.
         </DemoNotice>
         <div className="mx-auto mt-7 max-w-4xl">
+          <CertificateWriter onChange={(description, learner, course) => setDraft({ description, learner, course })} />
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
             <div>
               <label className="form-label" htmlFor="cert-type">
@@ -52,7 +55,7 @@ function Preview() {
               Print / save sample PDF
             </Button>
           </div>
-          <Certificate type={type} />
+          <Certificate type={type} draft={draft} />
           <p className="mt-5 text-center text-xs leading-7 text-muted-foreground">
             A4 landscape · clearly labelled sample · no claim of authenticity
           </p>

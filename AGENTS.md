@@ -12,3 +12,4 @@
 - Preserve the imported TanStack routes and shared platform components for branding-only work; this keeps the existing experience intact.
 - Store uploaded branding and imported media as CDN asset pointers, except the locally resized favicon; this avoids repository binaries.
 - Preserve the imported app's public connection configuration without importing private credentials; branding changes must not migrate user data.
+- Certificate AI drafts use a validated server function and a request-scoped Responses SDK provider; drafts remain editable and never issue a genuine certificate.
