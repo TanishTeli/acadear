@@ -26,7 +26,8 @@ import {
   Info,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/gracademics-logo.png.asset.json";
+import logo from "@/assets/acadear-symbol.png.asset.json";
+import fullLogo from "@/assets/acadear-logo.png.asset.json";
 import { opportunities, students } from "@/lib/demo-data";
 import { CATEGORIES } from "@/lib/categories";
 import { useAuth } from "@/lib/auth";
@@ -443,10 +444,10 @@ export function Certificate({
   type?: string;
   data?: CertificateData;
 }) {
-  const [origin, setOrigin] = useState("https://gracademics.lovable.app");
+  const [origin, setOrigin] = useState("");
   useEffect(() => setOrigin(window.location.origin), []);
   if (data) type = data.kind;
-  const certId = data?.id ?? "GA-DEMO-HT-0047";
+  const certId = data?.id ?? "ACA-DEMO-000001";
   return (
     <div className={`certificate ${mini ? "certificate-mini" : ""}`}>
       <div className="cert-sheet">
@@ -454,7 +455,7 @@ export function Certificate({
           <img src={logo.url} alt="" />
         </div>
         <header className="cert-top">
-          <Brand />
+          <img className="cert-brand-logo" src={fullLogo.url} alt="ACADEAR" />
           <p className="cert-id">
             {data ? "Certificate ID" : "Sample Certificate ID"}
             <br />
@@ -463,7 +464,7 @@ export function Certificate({
         </header>
         <div className="cert-main">
           <h2>Certificate of {type}</h2>
-          <p className="cert-intro">This is to certify that</p>
+          <p className="cert-intro">This certificate is proudly presented to</p>
           <div className="recipient">{data?.recipient_name ?? "Recipient Name"}</div>
           <p className="cert-copy">
             {data
@@ -485,9 +486,7 @@ export function Certificate({
           <div className="event-name">{data?.event_title ?? "Hack the Future – Student Hackathon"}</div>
           <p className="cert-organizer">organized by {data?.organizer ?? "Acadear"}</p>
           <p className="cert-description">
-            This certificate acknowledges your active participation, dedication
-            <br />
-            and valuable contribution to the event.
+            Your dedication, creativity, and commitment to learning are truly appreciated.
           </p>
         </div>
         <div className="cert-details">

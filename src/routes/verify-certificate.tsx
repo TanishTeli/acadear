@@ -58,7 +58,7 @@ function Verify() {
                 id="certificate-id"
                 required
                 maxLength={80}
-                placeholder="e.g. GA-2026-HT-0047"
+                placeholder="e.g. ACA-2026-000001"
                 value={id}
                 onChange={(e) => {
                   setId(e.target.value);

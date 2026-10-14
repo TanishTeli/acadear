@@ -16,7 +16,7 @@ import { Shell, OpportunityCard, HomeExtras } from "@/components/gracademics/pla
 import { pageHead } from "@/lib/demo-data";
 import { CATEGORIES } from "@/lib/categories";
 import { useListings, ListingCard, fmtDate } from "@/components/gracademics/listings";
-import hero from "@/assets/student-collaboration.jpg";
+import heroAsset from "@/assets/student-collaboration.jpg.asset.json";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
@@ -33,7 +33,7 @@ function Home() {
       <section className="hero">
         <img
           className="hero-image"
-          src={hero}
+          src={heroAsset.url}
           alt="Students collaborating on a project around a laptop"
           width={1600}
           height={800}

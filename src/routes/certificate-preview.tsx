@@ -13,7 +13,7 @@ export const Route = createFileRoute("/certificate-preview")({
   component: Preview,
 });
 function Preview() {
-  const [type, setType] = useState("Participation");
+  const [type, setType] = useState("Achievement");
   return (
     <Shell>
       <PageHeader
