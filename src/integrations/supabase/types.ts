@@ -14,6 +14,192 @@ export type Database = {
   }
   public: {
     Tables: {
+      certificates: {
+        Row: {
+          attempt_id: string | null
+          eligibility: string | null
+          event_dates: string | null
+          event_title: string
+          id: string
+          issued_at: string
+          issued_by: string | null
+          kind: string
+          mode: string | null
+          opportunity_id: string | null
+          organizer: string
+          quiz_id: string | null
+          recipient_name: string
+          revoked: boolean
+          score: string | null
+          source: string
+          user_id: string
+        }
+        Insert: {
+          attempt_id?: string | null
+          eligibility?: string | null
+          event_dates?: string | null
+          event_title: string
+          id: string
+          issued_at?: string
+          issued_by?: string | null
+          kind?: string
+          mode?: string | null
+          opportunity_id?: string | null
+          organizer?: string
+          quiz_id?: string | null
+          recipient_name: string
+          revoked?: boolean
+          score?: string | null
+          source: string
+          user_id: string
+        }
+        Update: {
+          attempt_id?: string | null
+          eligibility?: string | null
+          event_dates?: string | null
+          event_title?: string
+          id?: string
+          issued_at?: string
+          issued_by?: string | null
+          kind?: string
+          mode?: string | null
+          opportunity_id?: string | null
+          organizer?: string
+          quiz_id?: string | null
+          recipient_name?: string
+          revoked?: boolean
+          score?: string | null
+          source?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "certificates_opportunity_id_fkey"
+            columns: ["opportunity_id"]
+            isOneToOne: false
+            referencedRelation: "opportunities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "certificates_quiz_id_fkey"
+            columns: ["quiz_id"]
+            isOneToOne: false
+            referencedRelation: "quizzes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      feed_items: {
+        Row: {
+          created_at: string
+          id: string
+          link: string
+          opportunity_id: string | null
+          published_at: string | null
+          source_id: string
+          status: string
+          summary: string
+          title: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          link: string
+          opportunity_id?: string | null
+          published_at?: string | null
+          source_id: string
+          status?: string
+          summary?: string
+          title: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          link?: string
+          opportunity_id?: string | null
+          published_at?: string | null
+          source_id?: string
+          status?: string
+          summary?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "feed_items_opportunity_id_fkey"
+            columns: ["opportunity_id"]
+            isOneToOne: false
+            referencedRelation: "opportunities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "feed_items_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "feed_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      feed_sources: {
+        Row: {
+          created_at: string
+          default_category: string
+          id: string
+          last_synced_at: string | null
+          name: string
+          url: string
+        }
+        Insert: {
+          created_at?: string
+          default_category?: string
+          id?: string
+          last_synced_at?: string | null
+          name: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          default_category?: string
+          id?: string
+          last_synced_at?: string | null
+          name?: string
+          url?: string
+        }
+        Relationships: []
+      }
+      notifications: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          kind: string
+          link: string | null
+          read_at: string | null
+          title: string
+          user_id: string
+        }
+        Insert: {
+          body?: string
+          created_at?: string
+          id?: string
+          kind: string
+          link?: string | null
+          read_at?: string | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          link?: string | null
+          read_at?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       opportunities: {
         Row: {
           category: string
@@ -286,6 +472,39 @@ export type Database = {
           },
         ]
       }
+      reminder_prefs: {
+        Row: {
+          browser: boolean
+          days_before: number[]
+          email: boolean
+          in_app: boolean
+          include_registered: boolean
+          include_saved: boolean
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          browser?: boolean
+          days_before?: number[]
+          email?: boolean
+          in_app?: boolean
+          include_registered?: boolean
+          include_saved?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          browser?: boolean
+          days_before?: number[]
+          email?: boolean
+          in_app?: boolean
+          include_registered?: boolean
+          include_saved?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       saved_opportunities: {
         Row: {
           created_at: string
@@ -312,6 +531,106 @@ export type Database = {
           },
         ]
       }
+      team_members: {
+        Row: {
+          display_name: string
+          is_leader: boolean
+          joined_at: string
+          team_id: string
+          user_id: string
+        }
+        Insert: {
+          display_name: string
+          is_leader?: boolean
+          joined_at?: string
+          team_id: string
+          user_id: string
+        }
+        Update: {
+          display_name?: string
+          is_leader?: boolean
+          joined_at?: string
+          team_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_members_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_requests: {
+        Row: {
+          created_at: string
+          display_name: string
+          id: string
+          message: string
+          status: string
+          team_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          display_name?: string
+          id?: string
+          message?: string
+          status?: string
+          team_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string
+          id?: string
+          message?: string
+          status?: string
+          team_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_requests_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      teams: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          leader_id: string
+          max_members: number
+          name: string
+          roles: string[]
+        }
+        Insert: {
+          created_at?: string
+          description?: string
+          id?: string
+          leader_id: string
+          max_members?: number
+          name: string
+          roles?: string[]
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          leader_id?: string
+          max_members?: number
+          name?: string
+          roles?: string[]
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -335,12 +654,37 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      display_name_of: { Args: { _u: string }; Returns: string }
+      event_registrants: {
+        Args: { _opportunity_id: string }
+        Returns: {
+          certificate_id: string
+          display_name: string
+          registered_at: string
+          user_id: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      issue_event_certificate: {
+        Args: { _kind?: string; _opportunity_id: string; _user_id: string }
+        Returns: string
+      }
+      new_certificate_id: { Args: { _prefix: string }; Returns: string }
+      notify: {
+        Args: {
+          _body: string
+          _kind: string
+          _link: string
+          _title: string
+          _user: string
+        }
+        Returns: undefined
       }
       quiz_questions_public: {
         Args: { _quiz_id: string }
@@ -360,6 +704,22 @@ export type Database = {
           results: Json
           score: number
           total: number
+        }[]
+      }
+      verify_certificate: {
+        Args: { _id: string }
+        Returns: {
+          eligibility: string
+          event_dates: string
+          event_title: string
+          id: string
+          issued_at: string
+          kind: string
+          mode: string
+          organizer: string
+          recipient_name: string
+          revoked: boolean
+          score: string
         }[]
       }
     }

@@ -15,6 +15,13 @@
       "when": 1791991338444,
       "tag": "0001_initialize_quizzes",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791991398716,
+      "tag": "0002_initialize_certificates_and_community",
+      "breakpoints": true
     }
   ]
 }
