@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ShieldCheck, ArrowRight, Eye, LockKeyhole, Award, Printer } from "lucide-react";
+import { ShieldCheck, ArrowRight, Eye, LockKeyhole, Award, Printer, FilePenLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Shell, PageHeader, Certificate, DemoNotice } from "@/components/gracademics/platform";
 import { pageHead } from "@/lib/demo-data";
@@ -58,6 +58,9 @@ function Certificates() {
                 <Eye />
                 Preview sample certificate <ArrowRight />
               </Link>
+            </Button>
+            <Button className="mt-3" variant="outline" asChild>
+              <Link to="/certificate-preview"><FilePenLine /> Write a personalized description</Link>
             </Button>
           </div>
         </div>

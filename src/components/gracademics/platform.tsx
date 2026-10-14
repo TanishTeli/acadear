@@ -439,10 +439,12 @@ export function Certificate({
   mini = false,
   type = "Participation",
   data,
+  draft,
 }: {
   mini?: boolean;
   type?: string;
   data?: CertificateData;
+  draft?: { description: string; learner: string; course: string };
 }) {
   const [origin, setOrigin] = useState("");
   useEffect(() => setOrigin(window.location.origin), []);
@@ -465,7 +467,7 @@ export function Certificate({
         <div className="cert-main">
           <h2>Certificate of {type}</h2>
           <p className="cert-intro">This certificate is proudly presented to</p>
-          <div className="recipient">{data?.recipient_name ?? "Recipient Name"}</div>
+          <div className="recipient">{data?.recipient_name ?? draft?.learner ?? "Recipient Name"}</div>
           <p className="cert-copy">
             {data
               ? type === "Participation"
@@ -483,10 +485,10 @@ export function Certificate({
                   ? "is recognized for achievement in the sample"
                   : "is recognized for contribution to the sample"}
           </p>
-          <div className="event-name">{data?.event_title ?? "Hack the Future – Student Hackathon"}</div>
+          <div className="event-name">{data?.event_title ?? draft?.course ?? "Hack the Future – Student Hackathon"}</div>
           <p className="cert-organizer">organized by {data?.organizer ?? "Acadear"}</p>
           <p className="cert-description">
-            Your dedication, creativity, and commitment to learning are truly appreciated.
+            {draft?.description || "Your dedication, creativity, and commitment to learning are truly appreciated."}
           </p>
         </div>
         <div className="cert-details">
