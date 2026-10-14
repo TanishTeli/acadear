@@ -138,6 +138,8 @@
   letter-spacing: 1.5px;
 }
 .nav-link {
+  white-space: nowrap;
+  flex-shrink: 0;
   font-size: 13px;
   font-weight: 500;
   color: var(--muted-foreground);
@@ -724,6 +726,16 @@
     padding-block: 55px;
     min-height: 485px;
   }
+}
+.header-menu-toggle { display: none; }
+.mobile-nav { display: none; }
+@media (max-width: 1199px) {
+  .desktop-nav { display: none !important; }
+  .header-menu-toggle { display: inline-flex; }
+  .mobile-nav { display: block; }
+}
+@media (min-width: 1200px) {
+  .desktop-nav { gap: 16px; }
 }
 @media (max-width: 850px) {
   .desktop-nav {

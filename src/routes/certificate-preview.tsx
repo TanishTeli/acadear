@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Printer, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Shell, PageHeader, Certificate, DemoNotice } from "@/components/gracademics/platform";
 import { pageHead } from "@/lib/demo-data";
 import { CertificateWriter } from "@/components/gracademics/certificate-writer";
+import { CertificateDownload } from "@/components/gracademics/certificate-download";
 export const Route = createFileRoute("/certificate-preview")({
   head: () =>
     pageHead(
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/certificate-preview")({
 });
 function Preview() {
   const [type, setType] = useState("Achievement");
+  const certificateRef = useRef<HTMLDivElement>(null);
   const [draft, setDraft] = useState<{ description: string; learner: string; course: string }>();
   return (
     <Shell>
@@ -50,12 +52,15 @@ function Preview() {
                 ))}
               </select>
             </div>
+            <div className="flex flex-wrap gap-2">
+            <CertificateDownload target={certificateRef} id="SAMPLE" version={JSON.stringify({ type, draft })} />
             <Button variant="outline" onClick={() => window.print()}>
               <Printer />
               Print / save sample PDF
             </Button>
+            </div>
           </div>
-          <Certificate type={type} {...(draft ? { draft } : {})} />
+          <div ref={certificateRef}><Certificate type={type} {...(draft ? { draft } : {})} /></div>
           <p className="mt-5 text-center text-xs leading-7 text-muted-foreground">
             A4 landscape · clearly labelled sample · no claim of authenticity
           </p>

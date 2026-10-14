@@ -8,3 +8,9 @@
 - [x] Add course and learner achievement inputs with editable generated text.
 - [x] Connect generation to AI Gateway with input validation and visible failures.
 - [x] Verify generation with real input and run validation tests.
+
+## Phone installation, navigation, and downloads
+- [ ] Keep “For You” beside Opportunities without wrapping or crowding the header.
+- [ ] Add Acadear phone installation with a manifest, mobile prompt, and preview-safe service worker.
+- [ ] Start Lovable Cloud and verify the database connection without importing previous user data.
+- [ ] Add branded certificate PDF downloads and verify an actual downloaded file.

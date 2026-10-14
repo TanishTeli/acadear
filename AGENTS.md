@@ -13,3 +13,6 @@
 - Store uploaded branding and imported media as CDN asset pointers, except the locally resized favicon; this avoids repository binaries.
 - Preserve the imported app's public connection configuration without importing private credentials; branding changes must not migrate user data.
 - Certificate AI drafts use a validated server function and a request-scoped Responses SDK provider; drafts remain editable and never issue a genuine certificate.
+- Phone installation uses a manifest and a generated worker with one production-only registrar; private pages and API responses are never cached.
+- Certificate PDF exports capture the shared certificate only and prepare a Blob before a separate save action, preserving branding and mobile user activation.
+- The imported app now uses Lovable Cloud for its existing student records; initialization copies schema only, never former accounts or data.
