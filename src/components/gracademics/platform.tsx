@@ -104,7 +104,7 @@ export function Shell({ children }: { children: ReactNode }) {
               size="icon"
               aria-label={menu ? "Close menu" : "Open menu"}
               onClick={() => setMenu(!menu)}
-              className="lg:hidden"
+              className="header-menu-toggle"
             >
               {menu ? <X /> : <Menu />}
             </Button>
@@ -112,7 +112,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
         {menu && (
           <nav
-            className="absolute left-0 top-full z-30 w-full border-b bg-background px-6 py-4 shadow-sm lg:hidden"
+            className="mobile-nav absolute left-0 top-full z-30 w-full border-b bg-background px-6 py-4 shadow-sm"
             aria-label="Mobile navigation"
           >
             {nav.map((n) => (
