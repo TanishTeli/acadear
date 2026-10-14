@@ -137,6 +137,126 @@ export type Database = {
         }
         Relationships: []
       }
+      quiz_attempts: {
+        Row: {
+          answers: Json
+          id: string
+          late: boolean
+          quiz_id: string
+          score: number | null
+          started_at: string
+          submitted_at: string | null
+          total: number | null
+          user_id: string
+        }
+        Insert: {
+          answers?: Json
+          id?: string
+          late?: boolean
+          quiz_id: string
+          score?: number | null
+          started_at?: string
+          submitted_at?: string | null
+          total?: number | null
+          user_id: string
+        }
+        Update: {
+          answers?: Json
+          id?: string
+          late?: boolean
+          quiz_id?: string
+          score?: number | null
+          started_at?: string
+          submitted_at?: string | null
+          total?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_attempts_quiz_id_fkey"
+            columns: ["quiz_id"]
+            isOneToOne: false
+            referencedRelation: "quizzes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quiz_questions: {
+        Row: {
+          correct_index: number
+          id: string
+          options: string[]
+          position: number
+          prompt: string
+          quiz_id: string
+        }
+        Insert: {
+          correct_index: number
+          id?: string
+          options: string[]
+          position?: number
+          prompt: string
+          quiz_id: string
+        }
+        Update: {
+          correct_index?: number
+          id?: string
+          options?: string[]
+          position?: number
+          prompt?: string
+          quiz_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_questions_quiz_id_fkey"
+            columns: ["quiz_id"]
+            isOneToOne: false
+            referencedRelation: "quizzes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quizzes: {
+        Row: {
+          created_at: string
+          description: string
+          host_id: string
+          id: string
+          opportunity_id: string | null
+          seconds_per_question: number
+          status: string
+          title: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string
+          host_id: string
+          id?: string
+          opportunity_id?: string | null
+          seconds_per_question?: number
+          status?: string
+          title: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          host_id?: string
+          id?: string
+          opportunity_id?: string | null
+          seconds_per_question?: number
+          status?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quizzes_opportunity_id_fkey"
+            columns: ["opportunity_id"]
+            isOneToOne: false
+            referencedRelation: "opportunities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       registrations: {
         Row: {
           created_at: string
@@ -222,7 +342,26 @@ export type Database = {
         }
         Returns: boolean
       }
+      quiz_questions_public: {
+        Args: { _quiz_id: string }
+        Returns: {
+          id: string
+          options: string[]
+          position: number
+          prompt: string
+        }[]
+      }
       registration_count: { Args: { _id: string }; Returns: number }
+      start_quiz_attempt: { Args: { _quiz_id: string }; Returns: string }
+      submit_quiz_attempt: {
+        Args: { _answers: Json; _attempt_id: string }
+        Returns: {
+          late: boolean
+          results: Json
+          score: number
+          total: number
+        }[]
+      }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"

@@ -8,6 +8,13 @@
       "when": 1791991257862,
       "tag": "0000_initialize_acadear_core",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791991338444,
+      "tag": "0001_initialize_quizzes",
+      "breakpoints": true
     }
   ]
 }
