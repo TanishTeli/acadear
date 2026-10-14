@@ -17,7 +17,7 @@ export default defineConfig({
     manifest: false,
     workbox: {
       globPatterns: ['**/icons/*.png'],
-      navigateFallback: undefined,
+      navigateFallback: null,
       cleanupOutdatedCaches: true,
       skipWaiting: true,
       clientsClaim: true,
