@@ -3,6 +3,9 @@ import { ShieldCheck, ArrowRight, Eye, LockKeyhole, Award, Printer, FilePenLine 
 import { Button } from "@/components/ui/button";
 import { Shell, PageHeader, Certificate, DemoNotice } from "@/components/gracademics/platform";
 import { pageHead } from "@/lib/demo-data";
+import { useAuth } from "@/lib/auth";
+import { supabase } from "@/integrations/supabase/client";
+import { useQuery } from "@tanstack/react-query";
 export const Route = createFileRoute("/certificates")({
   head: () =>
     pageHead(
@@ -12,6 +15,17 @@ export const Route = createFileRoute("/certificates")({
   component: Certificates,
 });
 function Certificates() {
+  const { user } = useAuth();
+  const records = useQuery({
+    queryKey: ['my-certificates', user?.id],
+    enabled: Boolean(user),
+    queryFn: async () => {
+      if (!user) return [];
+      const { data, error } = await supabase.from('certificates').select('id,event_title,kind,issued_at,revoked').eq('user_id', user.id).order('issued_at', { ascending: false });
+      if (error) throw error;
+      return data;
+    },
+  });
   return (
     <Shell>
       <PageHeader
@@ -29,8 +43,7 @@ function Certificates() {
       />
       <div className="site-container page-main">
         <DemoNotice>
-          Certificate design preview only. No genuine certificates have been issued, and the
-          verification service is not connected yet.
+          The design below is a sample, not a real certificate. Issued certificates are available in your account.
         </DemoNotice>
         <div className="mt-9 grid items-center gap-10 md:grid-cols-[1.2fr_1fr]">
           <Certificate />
@@ -66,15 +79,19 @@ function Certificates() {
         </div>
         <div className="mt-12 border-t pt-8">
           <h2 className="text-xl font-semibold">My certificates</h2>
-          <p className="mt-3 text-sm leading-7 text-muted-foreground">
-            No personal certificates are available in this preview. Connect your student account to
-            access genuine records when issuance is enabled.
-          </p>
+          {user ? (
+            records.isLoading ? <p className="mt-3 text-muted-foreground">Loading certificates…</p> :
+            records.isError ? <p role="alert" className="mt-3 text-destructive">Could not load your certificates. Please refresh.</p> :
+            records.data?.length ? <div className="mt-5 divide-y">{records.data.map((record) => <div key={record.id} className="flex flex-wrap items-center justify-between gap-3 py-4"><div><h3 className="font-semibold">{record.event_title}</h3><p className="mt-1 text-xs text-muted-foreground">{record.kind} · {record.revoked ? 'Revoked' : 'Issued'} · {record.id}</p></div><Button variant="outline" asChild><Link to="/certificate/$id" params={{ id: record.id }}><Eye />View / download PDF</Link></Button></div>)}</div> :
+            <p className="mt-3 text-sm text-muted-foreground">No certificates issued yet.</p>
+          ) : <>
+          <p className="mt-3 text-sm leading-7 text-muted-foreground">Sign in to view and download your issued certificates.</p>
           <Button variant="outline" asChild className="mt-5">
             <Link to="/login">
               Log in to your account <ArrowRight />
             </Link>
           </Button>
+          </>}
         </div>
       </div>
     </Shell>

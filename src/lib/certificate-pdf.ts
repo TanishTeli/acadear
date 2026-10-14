@@ -19,7 +19,7 @@ export async function createCertificatePdf(element: HTMLElement) {
     const canvas = await html2canvas(clone, { scale: 2, useCORS: true, logging: false });
     const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
     pdf.setProperties({ title: 'Acadear Certificate', author: 'Acadear' });
-    pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 297, 210);
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 297, 210);
     return pdf.output('blob');
   } finally { clone.remove(); }
 }
