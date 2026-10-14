@@ -14,4 +14,10 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+  it.each(["/opportunities", "/teams", "/teams/aarav", "/startups", "/startups/campusloop", "/certificates", "/hackathons", "/mock-tests", "/reset-password", "/certificate-preview", "/verify-certificate", "/mentors", "/about", "/login", "/signup", "/forgot-password", "/help", "/report", "/privacy", "/terms", "/guidelines"])("matches the content page %s", (path) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const matches = router.matchRoutes(path);
+    expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+    expect(matches.at(-1)?.pathname).toBe(path);
+  });
 });

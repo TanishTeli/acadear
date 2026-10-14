@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Preserve the imported TanStack routes and shared platform components for branding-only work; this keeps the existing experience intact.
+- Store uploaded branding and imported media as CDN asset pointers, except the locally resized favicon; this avoids repository binaries.
+- Preserve the imported app's public connection configuration without importing private credentials; branding changes must not migrate user data.

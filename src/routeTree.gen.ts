@@ -10,33 +10,428 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CategoryRouteImport } from './routes/$category'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as CertificatePreviewRouteImport } from './routes/certificate-preview'
+import { Route as CertificatesRouteImport } from './routes/certificates'
+import { Route as ForYouRouteImport } from './routes/for-you'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as GuidelinesRouteImport } from './routes/guidelines'
+import { Route as HelpRouteImport } from './routes/help'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MentorsRouteImport } from './routes/mentors'
+import { Route as OpportunitiesRouteImport } from './routes/opportunities'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ReportRouteImport } from './routes/report'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SignupRouteImport } from './routes/signup'
+import { Route as StartupsRouteImport } from './routes/startups'
+import { Route as TeamsRouteImport } from './routes/teams'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as VerifyCertificateRouteImport } from './routes/verify-certificate'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedHostRouteImport } from './routes/_authenticated/host'
+import { Route as AuthenticatedQuizBuilderRouteImport } from './routes/_authenticated/quiz-builder'
+import { Route as AuthenticatedRemindersRouteImport } from './routes/_authenticated/reminders'
+import { Route as CertificateIdRouteImport } from './routes/certificate.$id'
+import { Route as OpportunitiesIdRouteImport } from './routes/opportunities/$id'
+import { Route as QuizzesIndexRouteImport } from './routes/quizzes/index'
+import { Route as QuizzesIdRouteImport } from './routes/quizzes/$id'
+import { Route as StartupsIdRouteImport } from './routes/startups/$id'
+import { Route as TeamsIdRouteImport } from './routes/teams/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CategoryRoute = CategoryRouteImport.update({
+  id: '/$category',
+  path: '/$category',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CertificatePreviewRoute = CertificatePreviewRouteImport.update({
+  id: '/certificate-preview',
+  path: '/certificate-preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CertificatesRoute = CertificatesRouteImport.update({
+  id: '/certificates',
+  path: '/certificates',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForYouRoute = ForYouRouteImport.update({
+  id: '/for-you',
+  path: '/for-you',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidelinesRoute = GuidelinesRouteImport.update({
+  id: '/guidelines',
+  path: '/guidelines',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MentorsRoute = MentorsRouteImport.update({
+  id: '/mentors',
+  path: '/mentors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpportunitiesRoute = OpportunitiesRouteImport.update({
+  id: '/opportunities',
+  path: '/opportunities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportRoute = ReportRouteImport.update({
+  id: '/report',
+  path: '/report',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StartupsRoute = StartupsRouteImport.update({
+  id: '/startups',
+  path: '/startups',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamsRoute = TeamsRouteImport.update({
+  id: '/teams',
+  path: '/teams',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerifyCertificateRoute = VerifyCertificateRouteImport.update({
+  id: '/verify-certificate',
+  path: '/verify-certificate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedHostRoute = AuthenticatedHostRouteImport.update({
+  id: '/host',
+  path: '/host',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedQuizBuilderRoute =
+  AuthenticatedQuizBuilderRouteImport.update({
+    id: '/quiz-builder',
+    path: '/quiz-builder',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedRemindersRoute = AuthenticatedRemindersRouteImport.update({
+  id: '/reminders',
+  path: '/reminders',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const CertificateIdRoute = CertificateIdRouteImport.update({
+  id: '/certificate/$id',
+  path: '/certificate/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpportunitiesIdRoute = OpportunitiesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => OpportunitiesRoute,
+} as any)
+const QuizzesIndexRoute = QuizzesIndexRouteImport.update({
+  id: '/quizzes/',
+  path: '/quizzes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuizzesIdRoute = QuizzesIdRouteImport.update({
+  id: '/quizzes/$id',
+  path: '/quizzes/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StartupsIdRoute = StartupsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => StartupsRoute,
+} as any)
+const TeamsIdRoute = TeamsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => TeamsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$category': typeof CategoryRoute
+  '/about': typeof AboutRoute
+  '/certificate-preview': typeof CertificatePreviewRoute
+  '/certificates': typeof CertificatesRoute
+  '/for-you': typeof ForYouRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/guidelines': typeof GuidelinesRoute
+  '/help': typeof HelpRoute
+  '/login': typeof LoginRoute
+  '/mentors': typeof MentorsRoute
+  '/opportunities': typeof OpportunitiesRouteWithChildren
+  '/privacy': typeof PrivacyRoute
+  '/report': typeof ReportRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/signup': typeof SignupRoute
+  '/startups': typeof StartupsRouteWithChildren
+  '/teams': typeof TeamsRouteWithChildren
+  '/terms': typeof TermsRoute
+  '/verify-certificate': typeof VerifyCertificateRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/host': typeof AuthenticatedHostRoute
+  '/quiz-builder': typeof AuthenticatedQuizBuilderRoute
+  '/reminders': typeof AuthenticatedRemindersRoute
+  '/certificate/$id': typeof CertificateIdRoute
+  '/opportunities/$id': typeof OpportunitiesIdRoute
+  '/quizzes/$id': typeof QuizzesIdRoute
+  '/startups/$id': typeof StartupsIdRoute
+  '/teams/$id': typeof TeamsIdRoute
+  '/quizzes/': typeof QuizzesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$category': typeof CategoryRoute
+  '/about': typeof AboutRoute
+  '/certificate-preview': typeof CertificatePreviewRoute
+  '/certificates': typeof CertificatesRoute
+  '/for-you': typeof ForYouRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/guidelines': typeof GuidelinesRoute
+  '/help': typeof HelpRoute
+  '/login': typeof LoginRoute
+  '/mentors': typeof MentorsRoute
+  '/opportunities': typeof OpportunitiesRouteWithChildren
+  '/privacy': typeof PrivacyRoute
+  '/report': typeof ReportRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/signup': typeof SignupRoute
+  '/startups': typeof StartupsRouteWithChildren
+  '/teams': typeof TeamsRouteWithChildren
+  '/terms': typeof TermsRoute
+  '/verify-certificate': typeof VerifyCertificateRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/host': typeof AuthenticatedHostRoute
+  '/quiz-builder': typeof AuthenticatedQuizBuilderRoute
+  '/reminders': typeof AuthenticatedRemindersRoute
+  '/certificate/$id': typeof CertificateIdRoute
+  '/opportunities/$id': typeof OpportunitiesIdRoute
+  '/quizzes/$id': typeof QuizzesIdRoute
+  '/startups/$id': typeof StartupsIdRoute
+  '/teams/$id': typeof TeamsIdRoute
+  '/quizzes': typeof QuizzesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/$category': typeof CategoryRoute
+  '/about': typeof AboutRoute
+  '/certificate-preview': typeof CertificatePreviewRoute
+  '/certificates': typeof CertificatesRoute
+  '/for-you': typeof ForYouRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/guidelines': typeof GuidelinesRoute
+  '/help': typeof HelpRoute
+  '/login': typeof LoginRoute
+  '/mentors': typeof MentorsRoute
+  '/opportunities': typeof OpportunitiesRouteWithChildren
+  '/privacy': typeof PrivacyRoute
+  '/report': typeof ReportRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/signup': typeof SignupRoute
+  '/startups': typeof StartupsRouteWithChildren
+  '/teams': typeof TeamsRouteWithChildren
+  '/terms': typeof TermsRoute
+  '/verify-certificate': typeof VerifyCertificateRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/host': typeof AuthenticatedHostRoute
+  '/_authenticated/quiz-builder': typeof AuthenticatedQuizBuilderRoute
+  '/_authenticated/reminders': typeof AuthenticatedRemindersRoute
+  '/certificate/$id': typeof CertificateIdRoute
+  '/opportunities/$id': typeof OpportunitiesIdRoute
+  '/quizzes/$id': typeof QuizzesIdRoute
+  '/startups/$id': typeof StartupsIdRoute
+  '/teams/$id': typeof TeamsIdRoute
+  '/quizzes/': typeof QuizzesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/$category'
+    | '/about'
+    | '/certificate-preview'
+    | '/certificates'
+    | '/for-you'
+    | '/forgot-password'
+    | '/guidelines'
+    | '/help'
+    | '/login'
+    | '/mentors'
+    | '/opportunities'
+    | '/privacy'
+    | '/report'
+    | '/reset-password'
+    | '/signup'
+    | '/startups'
+    | '/teams'
+    | '/terms'
+    | '/verify-certificate'
+    | '/admin'
+    | '/dashboard'
+    | '/host'
+    | '/quiz-builder'
+    | '/reminders'
+    | '/certificate/$id'
+    | '/opportunities/$id'
+    | '/quizzes/$id'
+    | '/startups/$id'
+    | '/teams/$id'
+    | '/quizzes/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/$category'
+    | '/about'
+    | '/certificate-preview'
+    | '/certificates'
+    | '/for-you'
+    | '/forgot-password'
+    | '/guidelines'
+    | '/help'
+    | '/login'
+    | '/mentors'
+    | '/opportunities'
+    | '/privacy'
+    | '/report'
+    | '/reset-password'
+    | '/signup'
+    | '/startups'
+    | '/teams'
+    | '/terms'
+    | '/verify-certificate'
+    | '/admin'
+    | '/dashboard'
+    | '/host'
+    | '/quiz-builder'
+    | '/reminders'
+    | '/certificate/$id'
+    | '/opportunities/$id'
+    | '/quizzes/$id'
+    | '/startups/$id'
+    | '/teams/$id'
+    | '/quizzes'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/$category'
+    | '/about'
+    | '/certificate-preview'
+    | '/certificates'
+    | '/for-you'
+    | '/forgot-password'
+    | '/guidelines'
+    | '/help'
+    | '/login'
+    | '/mentors'
+    | '/opportunities'
+    | '/privacy'
+    | '/report'
+    | '/reset-password'
+    | '/signup'
+    | '/startups'
+    | '/teams'
+    | '/terms'
+    | '/verify-certificate'
+    | '/_authenticated/admin'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/host'
+    | '/_authenticated/quiz-builder'
+    | '/_authenticated/reminders'
+    | '/certificate/$id'
+    | '/opportunities/$id'
+    | '/quizzes/$id'
+    | '/startups/$id'
+    | '/teams/$id'
+    | '/quizzes/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  CategoryRoute: typeof CategoryRoute
+  AboutRoute: typeof AboutRoute
+  CertificatePreviewRoute: typeof CertificatePreviewRoute
+  CertificatesRoute: typeof CertificatesRoute
+  ForYouRoute: typeof ForYouRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  GuidelinesRoute: typeof GuidelinesRoute
+  HelpRoute: typeof HelpRoute
+  LoginRoute: typeof LoginRoute
+  MentorsRoute: typeof MentorsRoute
+  OpportunitiesRoute: typeof OpportunitiesRouteWithChildren
+  PrivacyRoute: typeof PrivacyRoute
+  ReportRoute: typeof ReportRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SignupRoute: typeof SignupRoute
+  StartupsRoute: typeof StartupsRouteWithChildren
+  TeamsRoute: typeof TeamsRouteWithChildren
+  TermsRoute: typeof TermsRoute
+  VerifyCertificateRoute: typeof VerifyCertificateRoute
+  CertificateIdRoute: typeof CertificateIdRoute
+  QuizzesIdRoute: typeof QuizzesIdRoute
+  QuizzesIndexRoute: typeof QuizzesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +443,304 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$category': {
+      id: '/$category'
+      path: '/$category'
+      fullPath: '/$category'
+      preLoaderRoute: typeof CategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/certificate-preview': {
+      id: '/certificate-preview'
+      path: '/certificate-preview'
+      fullPath: '/certificate-preview'
+      preLoaderRoute: typeof CertificatePreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/certificates': {
+      id: '/certificates'
+      path: '/certificates'
+      fullPath: '/certificates'
+      preLoaderRoute: typeof CertificatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/for-you': {
+      id: '/for-you'
+      path: '/for-you'
+      fullPath: '/for-you'
+      preLoaderRoute: typeof ForYouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guidelines': {
+      id: '/guidelines'
+      path: '/guidelines'
+      fullPath: '/guidelines'
+      preLoaderRoute: typeof GuidelinesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mentors': {
+      id: '/mentors'
+      path: '/mentors'
+      fullPath: '/mentors'
+      preLoaderRoute: typeof MentorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/opportunities': {
+      id: '/opportunities'
+      path: '/opportunities'
+      fullPath: '/opportunities'
+      preLoaderRoute: typeof OpportunitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/report': {
+      id: '/report'
+      path: '/report'
+      fullPath: '/report'
+      preLoaderRoute: typeof ReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/startups': {
+      id: '/startups'
+      path: '/startups'
+      fullPath: '/startups'
+      preLoaderRoute: typeof StartupsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/teams': {
+      id: '/teams'
+      path: '/teams'
+      fullPath: '/teams'
+      preLoaderRoute: typeof TeamsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verify-certificate': {
+      id: '/verify-certificate'
+      path: '/verify-certificate'
+      fullPath: '/verify-certificate'
+      preLoaderRoute: typeof VerifyCertificateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/host': {
+      id: '/_authenticated/host'
+      path: '/host'
+      fullPath: '/host'
+      preLoaderRoute: typeof AuthenticatedHostRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/quiz-builder': {
+      id: '/_authenticated/quiz-builder'
+      path: '/quiz-builder'
+      fullPath: '/quiz-builder'
+      preLoaderRoute: typeof AuthenticatedQuizBuilderRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/reminders': {
+      id: '/_authenticated/reminders'
+      path: '/reminders'
+      fullPath: '/reminders'
+      preLoaderRoute: typeof AuthenticatedRemindersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/certificate/$id': {
+      id: '/certificate/$id'
+      path: '/certificate/$id'
+      fullPath: '/certificate/$id'
+      preLoaderRoute: typeof CertificateIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/opportunities/$id': {
+      id: '/opportunities/$id'
+      path: '/$id'
+      fullPath: '/opportunities/$id'
+      preLoaderRoute: typeof OpportunitiesIdRouteImport
+      parentRoute: typeof OpportunitiesRoute
+    }
+    '/quizzes/': {
+      id: '/quizzes/'
+      path: '/quizzes'
+      fullPath: '/quizzes/'
+      preLoaderRoute: typeof QuizzesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quizzes/$id': {
+      id: '/quizzes/$id'
+      path: '/quizzes/$id'
+      fullPath: '/quizzes/$id'
+      preLoaderRoute: typeof QuizzesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/startups/$id': {
+      id: '/startups/$id'
+      path: '/$id'
+      fullPath: '/startups/$id'
+      preLoaderRoute: typeof StartupsIdRouteImport
+      parentRoute: typeof StartupsRoute
+    }
+    '/teams/$id': {
+      id: '/teams/$id'
+      path: '/$id'
+      fullPath: '/teams/$id'
+      preLoaderRoute: typeof TeamsIdRouteImport
+      parentRoute: typeof TeamsRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedHostRoute: typeof AuthenticatedHostRoute
+  AuthenticatedQuizBuilderRoute: typeof AuthenticatedQuizBuilderRoute
+  AuthenticatedRemindersRoute: typeof AuthenticatedRemindersRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedHostRoute: AuthenticatedHostRoute,
+  AuthenticatedQuizBuilderRoute: AuthenticatedQuizBuilderRoute,
+  AuthenticatedRemindersRoute: AuthenticatedRemindersRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+interface OpportunitiesRouteChildren {
+  OpportunitiesIdRoute: typeof OpportunitiesIdRoute
+}
+
+const OpportunitiesRouteChildren: OpportunitiesRouteChildren = {
+  OpportunitiesIdRoute: OpportunitiesIdRoute,
+}
+
+const OpportunitiesRouteWithChildren = OpportunitiesRoute._addFileChildren(
+  OpportunitiesRouteChildren,
+)
+
+interface StartupsRouteChildren {
+  StartupsIdRoute: typeof StartupsIdRoute
+}
+
+const StartupsRouteChildren: StartupsRouteChildren = {
+  StartupsIdRoute: StartupsIdRoute,
+}
+
+const StartupsRouteWithChildren = StartupsRoute._addFileChildren(
+  StartupsRouteChildren,
+)
+
+interface TeamsRouteChildren {
+  TeamsIdRoute: typeof TeamsIdRoute
+}
+
+const TeamsRouteChildren: TeamsRouteChildren = {
+  TeamsIdRoute: TeamsIdRoute,
+}
+
+const TeamsRouteWithChildren = TeamsRoute._addFileChildren(TeamsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  CategoryRoute: CategoryRoute,
+  AboutRoute: AboutRoute,
+  CertificatePreviewRoute: CertificatePreviewRoute,
+  CertificatesRoute: CertificatesRoute,
+  ForYouRoute: ForYouRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  GuidelinesRoute: GuidelinesRoute,
+  HelpRoute: HelpRoute,
+  LoginRoute: LoginRoute,
+  MentorsRoute: MentorsRoute,
+  OpportunitiesRoute: OpportunitiesRouteWithChildren,
+  PrivacyRoute: PrivacyRoute,
+  ReportRoute: ReportRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SignupRoute: SignupRoute,
+  StartupsRoute: StartupsRouteWithChildren,
+  TeamsRoute: TeamsRouteWithChildren,
+  TermsRoute: TermsRoute,
+  VerifyCertificateRoute: VerifyCertificateRoute,
+  CertificateIdRoute: CertificateIdRoute,
+  QuizzesIdRoute: QuizzesIdRoute,
+  QuizzesIndexRoute: QuizzesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
