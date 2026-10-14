@@ -55,7 +55,7 @@ function Preview() {
               Print / save sample PDF
             </Button>
           </div>
-          <Certificate type={type} draft={draft} />
+          <Certificate type={type} {...(draft ? { draft } : {})} />
           <p className="mt-5 text-center text-xs leading-7 text-muted-foreground">
             A4 landscape · clearly labelled sample · no claim of authenticity
           </p>
