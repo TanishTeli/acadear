@@ -14,16 +14,218 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      opportunities: {
+        Row: {
+          category: string
+          certificate_info: string | null
+          contact_email: string | null
+          created_at: string
+          deadline: string
+          description: string
+          details: Json
+          eligibility: string | null
+          ends_on: string | null
+          external_link: string | null
+          host_id: string
+          id: string
+          is_free: boolean
+          level: string | null
+          location: string | null
+          mode: string
+          organizer: string
+          participation: string | null
+          prizes: string | null
+          registration_opens: string | null
+          review_note: string | null
+          rules: string | null
+          skills: string[]
+          starts_on: string | null
+          status: string
+          summary: string
+          tags: string[]
+          team_size: string | null
+          timezone: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          category: string
+          certificate_info?: string | null
+          contact_email?: string | null
+          created_at?: string
+          deadline: string
+          description: string
+          details?: Json
+          eligibility?: string | null
+          ends_on?: string | null
+          external_link?: string | null
+          host_id: string
+          id?: string
+          is_free?: boolean
+          level?: string | null
+          location?: string | null
+          mode?: string
+          organizer: string
+          participation?: string | null
+          prizes?: string | null
+          registration_opens?: string | null
+          review_note?: string | null
+          rules?: string | null
+          skills?: string[]
+          starts_on?: string | null
+          status?: string
+          summary: string
+          tags?: string[]
+          team_size?: string | null
+          timezone?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          certificate_info?: string | null
+          contact_email?: string | null
+          created_at?: string
+          deadline?: string
+          description?: string
+          details?: Json
+          eligibility?: string | null
+          ends_on?: string | null
+          external_link?: string | null
+          host_id?: string
+          id?: string
+          is_free?: boolean
+          level?: string | null
+          location?: string | null
+          mode?: string
+          organizer?: string
+          participation?: string | null
+          prizes?: string | null
+          registration_opens?: string | null
+          review_note?: string | null
+          rules?: string | null
+          skills?: string[]
+          starts_on?: string | null
+          status?: string
+          summary?: string
+          tags?: string[]
+          team_size?: string | null
+          timezone?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          college: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+        }
+        Insert: {
+          college?: string | null
+          created_at?: string
+          display_name?: string | null
+          id: string
+        }
+        Update: {
+          college?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
+      registrations: {
+        Row: {
+          created_at: string
+          note: string | null
+          opportunity_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          note?: string | null
+          opportunity_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          note?: string | null
+          opportunity_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "registrations_opportunity_id_fkey"
+            columns: ["opportunity_id"]
+            isOneToOne: false
+            referencedRelation: "opportunities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      saved_opportunities: {
+        Row: {
+          created_at: string
+          opportunity_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          opportunity_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          opportunity_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_opportunities_opportunity_id_fkey"
+            columns: ["opportunity_id"]
+            isOneToOne: false
+            referencedRelation: "opportunities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      registration_count: { Args: { _id: string }; Returns: number }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +352,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+    },
   },
 } as const
