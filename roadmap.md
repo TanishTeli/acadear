@@ -10,7 +10,7 @@
 - [x] Verify generation with real input and run validation tests.
 
 ## Phone installation, navigation, and downloads
-- [ ] Keep “For You” beside Opportunities without wrapping or crowding the header.
-- [ ] Add Acadear phone installation with a manifest, mobile prompt, and preview-safe service worker.
-- [ ] Start Lovable Cloud and verify the database connection without importing previous user data.
-- [ ] Add branded certificate PDF downloads and verify an actual downloaded file.
+- [x] Keep “For You” beside Opportunities without wrapping or crowding the header.
+- [x] Add Acadear phone installation with a manifest, mobile prompt, and preview-safe service worker.
+- [x] Start Lovable Cloud and verify the database connection without importing previous user data.
+- [x] Add branded certificate PDF downloads and verify an actual downloaded file.
