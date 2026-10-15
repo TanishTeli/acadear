@@ -29,6 +29,13 @@
       "when": 1792028241032,
       "tag": "0003_restrict_teams_read",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1792028353345,
+      "tag": "0004_real_teams",
+      "breakpoints": true
     }
   ]
 }
