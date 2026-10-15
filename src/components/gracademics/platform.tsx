@@ -31,6 +31,7 @@ import fullLogo from "@/assets/acadear-logo.png.asset.json";
 import { opportunities, students } from "@/lib/demo-data";
 import { CATEGORIES } from "@/lib/categories";
 import { useAuth } from "@/lib/auth";
+import { openInstallPrompt } from "./install-prompt";
 import { ReminderBell } from "@/components/gracademics/reminders";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
@@ -242,6 +243,13 @@ function AccountMenu() {
               Review listings
             </Link>
           )}
+          <button
+            type="button"
+            className="block w-full rounded px-3 py-2 text-left hover:bg-muted"
+            onClick={() => { setOpen(false); openInstallPrompt(); }}
+          >
+            Install app
+          </button>
           <button
             type="button"
             className="block w-full rounded px-3 py-2 text-left hover:bg-muted"
