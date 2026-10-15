@@ -31,6 +31,7 @@ import fullLogo from "@/assets/acadear-logo.png.asset.json";
 import { opportunities, students } from "@/lib/demo-data";
 import { CATEGORIES } from "@/lib/categories";
 import { useAuth } from "@/lib/auth";
+import { openInstallPrompt } from "./install-prompt";
 import { ReminderBell } from "@/components/gracademics/reminders";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
@@ -245,6 +246,13 @@ function AccountMenu() {
           <button
             type="button"
             className="block w-full rounded px-3 py-2 text-left hover:bg-muted"
+            onClick={() => { setOpen(false); openInstallPrompt(); }}
+          >
+            Install app
+          </button>
+          <button
+            type="button"
+            className="block w-full rounded px-3 py-2 text-left hover:bg-muted"
             onClick={signOut}
           >
             Sign out
@@ -279,6 +287,7 @@ export function Footer() {
             <Link to="/certificates">Certificates</Link>
             <Link to="/verify-certificate">Certificate Verification</Link>
             <Link to="/help">Help & Contact</Link>
+            <a href="#" onClick={(e) => { e.preventDefault(); openInstallPrompt(); }}>Install App</a>
           </div>
           <div>
             <h4>Community & Trust</h4>

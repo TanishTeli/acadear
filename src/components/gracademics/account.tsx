@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -25,6 +25,15 @@ export function AccountPage({
   const reset = mode === "reset";
   const target = safePath(redirect);
 
+  // Already signed in? Skip the login/signup forms entirely.
+  useEffect(() => {
+    if (reset) return;
+    supabase.auth.getUser().then(({ data }) => {
+      if (data.user) navigate({ to: target, replace: true });
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const google = async () => {
     if (redirect) sessionStorage.setItem("post_login", target);
     const r = await lovable.auth.signInWithOAuth("google", {
@@ -40,13 +49,20 @@ export function AccountPage({
     setMsg(null);
     try {
       if (signup) {
-        const { error } = await supabase.auth.signUp({
+        const { data, error } = await supabase.auth.signUp({
           email: f.email,
           password: f.password,
           options: { emailRedirectTo: window.location.origin, data: { full_name: f.name } },
         });
         if (error) throw error;
-        setMsg({ ok: true, text: "Check your email to confirm your account, then log in." });
+        if (data.user && data.user.identities?.length === 0) {
+          setMsg({ ok: false, text: "An account with this email already exists. Please log in instead." });
+        } else if (data.session) {
+          setMsg({ ok: true, text: "Account created! Taking you to your dashboard…" });
+          navigate({ to: target });
+        } else {
+          setMsg({ ok: true, text: "Check your email to confirm your account, then log in." });
+        }
       } else if (forgot) {
         const { error } = await supabase.auth.resetPasswordForEmail(f.email, {
           redirectTo: `${window.location.origin}/reset-password`,
