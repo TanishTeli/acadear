@@ -654,6 +654,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      decide_team_request: {
+        Args: { _accept: boolean; _request_id: string }
+        Returns: undefined
+      }
       display_name_of: { Args: { _u: string }; Returns: string }
       event_registrants: {
         Args: { _opportunity_id: string }
@@ -685,6 +689,19 @@ export type Database = {
           _user: string
         }
         Returns: undefined
+      }
+      open_teams: {
+        Args: never
+        Returns: {
+          description: string
+          has_pending: boolean
+          id: string
+          is_member: boolean
+          max_members: number
+          member_count: number
+          name: string
+          roles: string[]
+        }[]
       }
       quiz_questions_public: {
         Args: { _quiz_id: string }
