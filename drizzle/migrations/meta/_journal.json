@@ -22,6 +22,13 @@
       "when": 1791991398716,
       "tag": "0002_initialize_certificates_and_community",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1792028241032,
+      "tag": "0003_restrict_teams_read",
+      "breakpoints": true
     }
   ]
 }
