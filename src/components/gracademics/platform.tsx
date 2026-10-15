@@ -287,6 +287,7 @@ export function Footer() {
             <Link to="/certificates">Certificates</Link>
             <Link to="/verify-certificate">Certificate Verification</Link>
             <Link to="/help">Help & Contact</Link>
+            <a href="#" onClick={(e) => { e.preventDefault(); openInstallPrompt(); }}>Install App</a>
           </div>
           <div>
             <h4>Community & Trust</h4>
