@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 import { Plus } from "lucide-react";
 import { Fragment, useState } from "react";
+import { ProfileCard } from "@/components/gracademics/profile-card";
 import { Registrants } from "@/components/gracademics/registrants";
 import { useNotifications } from "@/components/gracademics/reminders";
 import { Button } from "@/components/ui/button";
@@ -45,7 +46,7 @@ function Dashboard() {
       const [r, s, h] = await Promise.all([
         supabase
           .from("registrations")
-          .select("opportunity_id, opportunities(*)")
+          .select("opportunity_id, status, opportunities(*)")
           .eq("user_id", uid),
         supabase
           .from("saved_opportunities")
@@ -69,7 +70,8 @@ function Dashboard() {
       );
       const pick = (rows: { opportunities: Listing | null }[] | null) =>
         (rows ?? []).map((x) => x.opportunities).filter(Boolean) as Listing[];
-      return { registrations: pick(r.data), saved: pick(s.data), hosted: h.data ?? [], counts };
+      const statuses = Object.fromEntries((r.data ?? []).map((x) => [x.opportunity_id, x.status]));
+      return { statuses, registrations: pick(r.data), saved: pick(s.data), hosted: h.data ?? [], counts };
     },
   });
   const submit = async (id: string) => {
@@ -102,6 +104,7 @@ function Dashboard() {
             Saved! Your listing will appear publicly once it has been reviewed.
           </div>
         )}
+        <ProfileCard />
         <div className="mb-6 flex flex-wrap gap-2">
           {TABS.map((t) => (
             <Button key={t.id} size="sm" variant={tab === t.id ? "default" : "outline"} asChild>
@@ -199,7 +202,7 @@ function Dashboard() {
                           variant="outline"
                           onClick={() => setOpenId(openId === o.id ? null : o.id)}
                         >
-                          Registrants
+                          Applicants
                         </Button>
                         <Button size="sm" variant="ghost" onClick={() => remove(o.id)}>
                           Delete
@@ -232,7 +235,14 @@ function Dashboard() {
         ) : data[tab as "saved" | "registrations"]?.length ? (
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {data[tab as "saved" | "registrations"].map((l) => (
-              <ListingCard key={l.id} listing={l} />
+              <div key={l.id} className="relative">
+                {tab === "registrations" && data.statuses[l.id] && (
+                  <span className="mb-2 inline-block rounded-full bg-muted px-3 py-1 text-[11px] font-semibold capitalize">
+                    {data.statuses[l.id]}
+                  </span>
+                )}
+                <ListingCard listing={l} />
+              </div>
             ))}
           </div>
         ) : (

@@ -65,7 +65,7 @@ function Idea() {
               Real collaboration requests will be available with connected student accounts.
             </p>
             <Button asChild className="mt-5 w-full">
-              <Link to="/login">Request to collaborate</Link>
+              <Link to="/login" search={{ redirect: "/startups" }}>Request to collaborate</Link>
             </Button>
           </aside>
         </div>

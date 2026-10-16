@@ -94,7 +94,7 @@ function Mentors() {
                   ))}
                 </div>
                 <Button variant="outline" className="mt-5 w-full" asChild>
-                  <Link to="/login">
+                  <Link to="/login" search={{ redirect: "/mentors" }}>
                     <HeartHandshake />
                     Request an introduction
                   </Link>

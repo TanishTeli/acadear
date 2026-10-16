@@ -445,21 +445,33 @@ export type Database = {
       }
       registrations: {
         Row: {
+          college: string | null
           created_at: string
+          host_note: string | null
           note: string | null
           opportunity_id: string
+          status: string
+          updated_at: string
           user_id: string
         }
         Insert: {
+          college?: string | null
           created_at?: string
+          host_note?: string | null
           note?: string | null
           opportunity_id: string
+          status?: string
+          updated_at?: string
           user_id: string
         }
         Update: {
+          college?: string | null
           created_at?: string
+          host_note?: string | null
           note?: string | null
           opportunity_id?: string
+          status?: string
+          updated_at?: string
           user_id?: string
         }
         Relationships: [
@@ -663,8 +675,12 @@ export type Database = {
         Args: { _opportunity_id: string }
         Returns: {
           certificate_id: string
+          college: string
           display_name: string
+          host_note: string
+          note: string
           registered_at: string
+          status: string
           user_id: string
         }[]
       }

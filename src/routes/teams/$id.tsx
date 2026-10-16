@@ -70,7 +70,7 @@ function Profile() {
               Online collaboration
             </p>
             <Button className="mt-6 w-full" asChild>
-              <Link to="/login">Invite to a team</Link>
+              <Link to="/login" search={{ redirect: "/teams" }}>Invite to a team</Link>
             </Button>
             <p className="mt-3 text-[11px] leading-6 text-muted-foreground">
               Real invitations require an authenticated account and a connected community.

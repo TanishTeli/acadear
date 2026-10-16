@@ -91,7 +91,7 @@ function Quizzes() {
           </h2>
           {!user ? (
             <p className="mt-2 text-sm text-muted-foreground">
-              <Link to="/login" className="text-primary underline">
+              <Link to="/login" search={{ redirect: "/quizzes" }} className="text-primary underline">
                 Log in
               </Link>{" "}
               to save and see your scores.
