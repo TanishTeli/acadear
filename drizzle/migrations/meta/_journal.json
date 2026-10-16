@@ -50,6 +50,13 @@
       "when": 1792131031589,
       "tag": "0006_registration_tracker",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1792131104161,
+      "tag": "0007_applicant_notification_link",
+      "breakpoints": true
     }
   ]
 }
