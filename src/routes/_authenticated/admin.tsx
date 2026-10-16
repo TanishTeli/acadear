@@ -9,6 +9,7 @@ import { categoryBySlug } from "@/lib/categories";
 import { useAuth } from "@/lib/auth";
 import { pageHead } from "@/lib/demo-data";
 import { FeedManager } from "@/components/gracademics/feed-manager";
+import { LearnerAdmin } from "@/components/gracademics/learner-admin";
 import { QuizReview } from "@/components/gracademics/quiz-review";
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -66,6 +67,7 @@ function Admin() {
         description="Approve genuine listings; reject spam, fake prizes or misleading offers."
       />
       <div className="site-container page-main">
+        <LearnerAdmin />
         <div className="mb-6 flex gap-2">
           {["pending", "approved", "rejected"].map((s) => (
             <Button

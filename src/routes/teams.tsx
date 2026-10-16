@@ -9,6 +9,7 @@ import {
   StudentCard,
   EmptyState,
 } from "@/components/gracademics/platform";
+import { TeamHub } from "@/components/gracademics/team-hub";
 import { students, pageHead } from "@/lib/demo-data";
 export const Route = createFileRoute("/teams")({
   head: () =>
@@ -50,7 +51,7 @@ function Teams() {
           messaging are sent.
         </DemoNotice>
         <div className="my-7 flex gap-2 border-b pb-3">
-          {["Students", "Open teams"].map((t) => (
+          {["Students", "Teams"].map((t) => (
             <Button key={t} variant={tab === t ? "secondary" : "ghost"} onClick={() => setTab(t)}>
               <Users />
               {t}
@@ -92,45 +93,7 @@ function Teams() {
             />
           )
         ) : (
-          <div className="grid gap-5 md:grid-cols-2">
-            {[
-              {
-                name: "Team Future Builders",
-                description: "A sample team exploring a campus learning assistant.",
-                roles: ["Backend Developer", "UI/UX Designer"],
-                members: "2 of 4 members",
-              },
-              {
-                name: "Green Campus Collective",
-                description: "A sample team building a student sustainability project.",
-                roles: ["Researcher", "Frontend Developer"],
-                members: "1 of 4 members",
-              },
-            ].map((t) => (
-              <article className="student-card" key={t.name}>
-                <div className="flex justify-between">
-                  <Users className="text-primary" />
-                  <span className="demo-label">Demo team</span>
-                </div>
-                <h3 className="mt-4 text-lg font-semibold">{t.name}</h3>
-                <p className="mt-3 text-xs leading-6 text-muted-foreground">{t.description}</p>
-                <p className="mt-4 text-xs">Missing roles</p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {t.roles.map((r) => (
-                    <span className="skill-tag" key={r}>
-                      {r}
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-5 flex items-center justify-between">
-                  <span className="text-xs text-muted-foreground">{t.members}</span>
-                  <Button size="sm" asChild>
-                    <Link to="/login">Request to join</Link>
-                  </Button>
-                </div>
-              </article>
-            ))}
-          </div>
+          <TeamHub />
         )}
       </div>
     </Shell>
