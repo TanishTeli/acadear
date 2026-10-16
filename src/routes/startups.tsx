@@ -36,7 +36,7 @@ function Startups() {
         description="Discover ideas, meet collaborators and turn a ‘what if’ into something real."
         action={
           <Button asChild>
-            <Link to="/login">
+            <Link to="/login" search={{ redirect: "/startups" }}>
               <Plus />
               Share your idea
             </Link>

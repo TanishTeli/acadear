@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 import { Plus } from "lucide-react";
 import { Fragment, useState } from "react";
+import { ProfileCard } from "@/components/gracademics/profile-card";
 import { Registrants } from "@/components/gracademics/registrants";
 import { useNotifications } from "@/components/gracademics/reminders";
 import { Button } from "@/components/ui/button";
@@ -103,6 +104,7 @@ function Dashboard() {
             Saved! Your listing will appear publicly once it has been reviewed.
           </div>
         )}
+        <ProfileCard />
         <div className="mb-6 flex flex-wrap gap-2">
           {TABS.map((t) => (
             <Button key={t.id} size="sm" variant={tab === t.id ? "default" : "outline"} asChild>

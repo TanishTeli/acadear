@@ -87,7 +87,7 @@ function Certificates() {
           ) : <>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">Sign in to view and download your issued certificates.</p>
           <Button variant="outline" asChild className="mt-5">
-            <Link to="/login">
+            <Link to="/login" search={{ redirect: "/certificates" }}>
               Log in to your account <ArrowRight />
             </Link>
           </Button>

@@ -47,7 +47,7 @@ export function TeamHub() {
   if (!user)
     return (
       <div className="rounded-xl border p-6 text-sm">
-        <Link to="/login" className="font-semibold text-primary">Sign in</Link> to create a team, see open teams and request to join.
+        <Link to="/login" search={{ redirect: "/teams" }} className="font-semibold text-primary">Sign in</Link> to create a team, see open teams and request to join.
       </div>
     );
 

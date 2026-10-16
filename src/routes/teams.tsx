@@ -38,7 +38,7 @@ function Teams() {
         description="Meet students who complement your skills and share your ambition."
         action={
           <Button asChild>
-            <Link to="/login">
+            <Link to="/login" search={{ redirect: "/teams" }}>
               <Plus />
               Create a team
             </Link>

@@ -6,7 +6,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { Shell, Brand } from "./platform";
 
-const safePath = (p?: string) => (p && p.startsWith("/") && !p.startsWith("//") ? p : "/dashboard");
+export const safePath = (p?: string | null) =>
+  p && p.startsWith("/") && !p.startsWith("//") && !/^\/(login|signup|forgot-password|reset-password)/.test(p)
+    ? p
+    : "/dashboard";
 
 export function AccountPage({
   mode,
@@ -35,7 +38,7 @@ export function AccountPage({
   }, []);
 
   const google = async () => {
-    if (redirect) sessionStorage.setItem("post_login", target);
+    sessionStorage.setItem("post_login", target);
     const r = await lovable.auth.signInWithOAuth("google", {
       redirect_uri: window.location.origin,
     });
