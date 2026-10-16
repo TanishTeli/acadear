@@ -158,15 +158,26 @@ function AccountMenu() {
   const [open, setOpen] = useState(false);
   const qc = useQueryClient();
   const navigate = useNavigate();
+  const here = useLocation().pathname;
+  // After Google sign-in returns to the home page, continue to the page the learner wanted.
+  useEffect(() => {
+    if (!user) return;
+    const next = sessionStorage.getItem("post_login");
+    if (next) {
+      sessionStorage.removeItem("post_login");
+      if (next !== here) navigate({ to: next, replace: true });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user]);
   if (loading) return <div className="h-9 w-20" />;
   if (!user)
     return (
       <>
         <Button variant="ghost" size="sm" asChild className="hidden lg:inline-flex">
-          <Link to="/login">Log in</Link>
+          <Link to="/login" search={{ redirect: here }}>Log in</Link>
         </Button>
         <Button size="sm" asChild>
-          <Link to="/signup">
+          <Link to="/signup" search={{ redirect: here }}>
             Sign up <ArrowRight />
           </Link>
         </Button>
@@ -363,7 +374,7 @@ export function OpportunityCard({
             title="Save opportunity — log in"
             asChild
           >
-            <Link to="/login">
+            <Link to="/login" search={{ redirect: "/opportunities" }}>
               <Bookmark />
             </Link>
           </Button>
