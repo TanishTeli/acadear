@@ -890,3 +890,14 @@
     box-shadow: none;
   }
 }
+
+/* Alignment & wrapping cleanup */
+.site-header .site-container { min-width: 0; }
+.card-meta { flex-wrap: wrap; min-width: 0; }
+.card-meta > * { min-width: 0; overflow-wrap: anywhere; }
+.card-bottom { flex-wrap: wrap; }
+.card-bottom > * { min-width: 0; }
+.student-card, .opportunity-card { min-width: 0; overflow-wrap: anywhere; }
+.type-tag { white-space: nowrap; display: inline-flex; align-items: center; line-height: 1.2; }
+.text-link svg, .card-bottom svg, .type-tag svg { flex-shrink: 0; }
+button svg, a svg { flex-shrink: 0; }

@@ -184,10 +184,10 @@ function Detail() {
             <span className={`type-tag ${cat?.tone ?? "purple"}`}>
               {cat?.singular ?? l.category}
             </span>
-            <h1 className="mt-3 text-3xl font-semibold">{l.title}</h1>
-            <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-              {l.organizer}{" "}
-              <span className="inline-flex items-center gap-1 text-success">
+            <h1 className="mt-3 break-words text-3xl font-semibold">{l.title}</h1>
+            <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+              <span className="min-w-0 break-words font-medium text-foreground">{l.organizer}</span>
+              <span className="inline-flex shrink-0 items-center gap-1 text-success">
                 <ShieldCheck size={14} /> Reviewed listing
               </span>
             </p>
