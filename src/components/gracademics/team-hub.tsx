@@ -144,7 +144,7 @@ export function TeamHub() {
                   ) : t.member_count >= t.max_members ? (
                     <span className="text-xs">Full</span>
                   ) : (
-                    <Button size="sm" onClick={() => act(supabase.from("team_requests").insert({ team_id: t.id, user_id: user.id, display_name: (user.user_metadata?.full_name as string) || user.email?.split("@")[0] || "Student" }))}>Request to join</Button>
+                    <Button size="sm" onClick={() => act(supabase.from("team_requests").insert({ team_id: t.id, user_id: user.id, display_name: (user.user_metadata?.["full_name"] as string) || user.email?.split("@")[0] || "Student" }))}>Request to join</Button>
                   )}
                 </div>
               </article>
