@@ -675,6 +675,14 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_team_leader: {
+        Args: { _team: string; _user: string }
+        Returns: boolean
+      }
+      is_team_member: {
+        Args: { _team: string; _user: string }
+        Returns: boolean
+      }
       issue_event_certificate: {
         Args: { _kind?: string; _opportunity_id: string; _user_id: string }
         Returns: string
