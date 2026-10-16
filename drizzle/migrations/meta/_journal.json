@@ -36,6 +36,13 @@
       "when": 1792028353345,
       "tag": "0004_real_teams",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1792130819964,
+      "tag": "0005_fix_teams_policy_recursion",
+      "breakpoints": true
     }
   ]
 }
