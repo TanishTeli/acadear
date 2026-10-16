@@ -43,6 +43,13 @@
       "when": 1792130819964,
       "tag": "0005_fix_teams_policy_recursion",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1792131031589,
+      "tag": "0006_registration_tracker",
+      "breakpoints": true
     }
   ]
 }
