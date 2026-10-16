@@ -45,6 +45,13 @@ function Detail() {
   const { user } = useAuth();
   const qc = useQueryClient();
   const [msg, setMsg] = useState("");
+  const [note, setNote] = useState("");
+  const { data: profile } = useQuery({
+    queryKey: ["profile", user?.id],
+    enabled: !!user,
+    queryFn: async () =>
+      (await supabase.from("profiles").select("display_name, college").eq("id", user!.id).maybeSingle()).data,
+  });
   const valid = /^[0-9a-f-]{36}$/i.test(id);
   const { data: l, isLoading } = useQuery({
     queryKey: ["listing", id, user?.id],
@@ -61,14 +68,16 @@ function Detail() {
           .from("saved_opportunities")
           .select("opportunity_id")
           .eq("opportunity_id", id)
+          .eq("user_id", user!.id)
           .maybeSingle(),
         supabase
           .from("registrations")
-          .select("opportunity_id")
+          .select("status")
           .eq("opportunity_id", id)
+          .eq("user_id", user!.id)
           .maybeSingle(),
       ]);
-      return { saved: !!s.data, registered: !!r.data };
+      return { saved: !!s.data, registered: !!r.data, status: r.data?.status ?? null };
     },
   });
   const { data: count } = useQuery({
@@ -126,10 +135,12 @@ function Detail() {
           .delete()
           .eq("opportunity_id", id)
           .eq("user_id", user.id)
-      : await supabase.from("registrations").insert({ opportunity_id: id, user_id: user.id });
+      : await supabase
+          .from("registrations")
+          .insert({ opportunity_id: id, user_id: user.id, note: note.trim().slice(0, 500) || null });
     setMsg(
       error
-        ? "Could not update registration."
+        ? error.message || "Could not update registration."
         : mine?.registered
           ? "Registration cancelled."
           : "You're registered! The organizer can now see your registration.",
@@ -226,6 +237,29 @@ function Detail() {
             </p>
             {user ? (
               <div className="mt-4 space-y-3">
+                {mine?.registered ? (
+                  <p className="rounded-lg bg-muted p-3 text-xs">
+                    Application status: <strong className="capitalize">{mine.status}</strong>
+                  </p>
+                ) : (
+                  !closed && (
+                    <>
+                      <p className="text-xs text-muted-foreground">
+                        One-click registration as{" "}
+                        <strong className="text-foreground">{profile?.display_name || user.email}</strong>
+                        {profile?.college ? ` · ${profile.college}` : ""}
+                      </p>
+                      <input
+                        className="field"
+                        aria-label="Note to host"
+                        placeholder="Note to host (optional)"
+                        maxLength={500}
+                        value={note}
+                        onChange={(e) => setNote(e.target.value)}
+                      />
+                    </>
+                  )
+                )}
                 <Button
                   className="w-full"
                   disabled={closed && !mine?.registered}
@@ -235,7 +269,7 @@ function Detail() {
                     ? "Cancel registration"
                     : closed
                       ? "Registration closed"
-                      : "Register now"}
+                      : "Register in one click"}
                 </Button>
                 <Button variant="outline" className="w-full" onClick={toggleSave}>
                   {mine?.saved ? <BookmarkCheck /> : <Bookmark />} {mine?.saved ? "Saved" : "Save"}
