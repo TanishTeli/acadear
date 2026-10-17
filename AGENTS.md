@@ -16,4 +16,4 @@
 - Phone installation uses a manifest and a generated worker with one production-only registrar; private pages and API responses are never cached.
 - Certificate PDF exports capture the shared certificate only and prepare a Blob before a separate save action, preserving branding and mobile user activation.
 - The imported app now uses Lovable Cloud for its existing student records; initialization copies schema only, never former accounts or data.
-- Startup actions share a session-aware control; signed-in learners stay on the public page, and fictional ideas must never claim to send real requests.
+- Every sign-in-gated button uses the shared AuthAction control and pages wait for the session before showing a login link; signed-in learners must never be sent to login, and demo items must never claim to send real requests.
