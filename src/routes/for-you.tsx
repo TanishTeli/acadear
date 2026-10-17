@@ -52,7 +52,7 @@ function ForYou() {
         description="Describe your interests, skills and goals. We'll suggest approved opportunities that fit."
       />
       <div className="site-container page-main max-w-3xl">
-        {!user ? (
+        {authLoading ? <p className="mt-3 text-sm text-muted-foreground">Loading your account…</p> : !user ? (
           <EmptyState
             title="Log in to get recommendations"
             description="Personal recommendations are available to signed-in students."
