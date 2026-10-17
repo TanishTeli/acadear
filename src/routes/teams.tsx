@@ -10,6 +10,7 @@ import {
   EmptyState,
 } from "@/components/gracademics/platform";
 import { TeamHub } from "@/components/gracademics/team-hub";
+import { AuthAction } from "@/components/gracademics/auth-action";
 import { students, pageHead } from "@/lib/demo-data";
 export const Route = createFileRoute("/teams")({
   head: () =>
@@ -37,12 +38,10 @@ function Teams() {
         kicker="SMART TEAM FINDER"
         description="Meet students who complement your skills and share your ambition."
         action={
-          <Button asChild>
-            <Link to="/login" search={{ redirect: "/teams" }}>
-              <Plus />
-              Create a team
-            </Link>
-          </Button>
+          <AuthAction returnTo="/teams" onClick={() => setTab("Teams")}>
+            <Plus />
+            Create a team
+          </AuthAction>
         }
       />
       <div className="site-container page-main">

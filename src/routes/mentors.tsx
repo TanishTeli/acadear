@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Search, HeartHandshake, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Shell, PageHeader, DemoNotice, EmptyState } from "@/components/gracademics/platform";
+import { AuthAction } from "@/components/gracademics/auth-action";
 import { pageHead } from "@/lib/demo-data";
 export const Route = createFileRoute("/mentors")({
   head: () =>
@@ -93,12 +94,18 @@ function Mentors() {
                     </span>
                   ))}
                 </div>
-                <Button variant="outline" className="mt-5 w-full" asChild>
-                  <Link to="/login" search={{ redirect: "/mentors" }}>
-                    <HeartHandshake />
-                    Request an introduction
-                  </Link>
-                </Button>
+                <AuthAction
+                  variant="outline"
+                  className="mt-5 w-full"
+                  returnTo="/mentors"
+                  demo={{
+                    title: "This is a demo mentor",
+                    description: "Mentor introductions are not available yet. No request has been sent.",
+                  }}
+                >
+                  <HeartHandshake />
+                  Request an introduction
+                </AuthAction>
               </article>
             ))}
           </div>
