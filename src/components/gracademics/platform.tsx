@@ -26,6 +26,7 @@ import {
   Info,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AuthAction } from "./auth-action";
 import logo from "@/assets/acadear-symbol.png.asset.json";
 import fullLogo from "@/assets/acadear-logo.png.asset.json";
 import { opportunities, students } from "@/lib/demo-data";
