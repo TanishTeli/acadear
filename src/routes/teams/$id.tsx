@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Users, Clock, Globe2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Shell, PageHeader, DemoNotice, EmptyState } from "@/components/gracademics/platform";
+import { AuthAction } from "@/components/gracademics/auth-action";
 import { students, pageHead } from "@/lib/demo-data";
 export const Route = createFileRoute("/teams/$id")({
   head: ({ params }) =>
@@ -69,9 +70,17 @@ function Profile() {
               <Globe2 />
               Online collaboration
             </p>
-            <Button className="mt-6 w-full" asChild>
-              <Link to="/login" search={{ redirect: "/teams" }}>Invite to a team</Link>
-            </Button>
+            <AuthAction
+              className="mt-6 w-full"
+              returnTo={`/teams/${id}`}
+              demo={{
+                title: "This is a demo student profile",
+                description: "This fictional student cannot receive invitations. No invitation has been sent.",
+                link: { to: "/teams", label: "Create or join a real team" },
+              }}
+            >
+              Invite to a team
+            </AuthAction>
             <p className="mt-3 text-[11px] leading-6 text-muted-foreground">
               Real invitations require an authenticated account and a connected community.
             </p>

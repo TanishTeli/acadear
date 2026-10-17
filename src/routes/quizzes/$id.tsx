@@ -23,7 +23,7 @@ type Result = {
 
 function Play() {
   const { id } = Route.useParams();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const valid = /^[0-9a-f-]{36}$/i.test(id);
   const { data: quiz, isLoading } = useQuery({
     queryKey: ["quiz", id],
@@ -196,7 +196,7 @@ function Play() {
               {qs.length} questions · {secs} seconds each. Unanswered questions score zero when time
               runs out.
             </p>
-            {user ? (
+            {authLoading ? <p className="mt-3 text-sm text-muted-foreground">Loading your account…</p> : user ? (
               <Button className="mt-4" onClick={start} disabled={!qs.length}>
                 Start quiz
               </Button>

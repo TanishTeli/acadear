@@ -17,7 +17,7 @@ export const Route = createFileRoute("/quizzes/")({
 });
 
 function Quizzes() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const { data: quizzes, isLoading } = useQuery({
     queryKey: ["quizzes"],
     queryFn: async () =>
@@ -89,7 +89,7 @@ function Quizzes() {
           <h2 className="flex items-center gap-2 font-semibold">
             <Trophy className="size-4 text-primary" /> Your results
           </h2>
-          {!user ? (
+          {authLoading ? <p className="mt-3 text-sm text-muted-foreground">Loading your account…</p> : !user ? (
             <p className="mt-2 text-sm text-muted-foreground">
               <Link to="/login" search={{ redirect: "/quizzes" }} className="text-primary underline">
                 Log in

@@ -15,7 +15,7 @@ export const Route = createFileRoute("/certificates")({
   component: Certificates,
 });
 function Certificates() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const records = useQuery({
     queryKey: ['my-certificates', user?.id],
     enabled: Boolean(user),
@@ -79,7 +79,7 @@ function Certificates() {
         </div>
         <div className="mt-12 border-t pt-8">
           <h2 className="text-xl font-semibold">My certificates</h2>
-          {user ? (
+          {authLoading ? <p className="mt-3 text-sm text-muted-foreground">Loading your account…</p> : user ? (
             records.isLoading ? <p className="mt-3 text-muted-foreground">Loading certificates…</p> :
             records.isError ? <p role="alert" className="mt-3 text-destructive">Could not load your certificates. Please refresh.</p> :
             records.data?.length ? <div className="mt-5 divide-y">{records.data.map((record) => <div key={record.id} className="flex flex-wrap items-center justify-between gap-3 py-4"><div><h3 className="font-semibold">{record.event_title}</h3><p className="mt-1 text-xs text-muted-foreground">{record.kind} · {record.revoked ? 'Revoked' : 'Issued'} · {record.id}</p></div><Button variant="outline" asChild><Link to="/certificate/$id" params={{ id: record.id }}><Eye />View / download PDF</Link></Button></div>)}</div> :

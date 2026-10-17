@@ -42,7 +42,7 @@ export const Route = createFileRoute("/opportunities/$id")({
 
 function Detail() {
   const { id } = Route.useParams();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const qc = useQueryClient();
   const [msg, setMsg] = useState("");
   const [note, setNote] = useState("");
@@ -235,7 +235,7 @@ function Detail() {
             <p className="text-xs font-semibold text-success">
               {l.is_free ? "Free to participate" : "Participation fee may apply"}
             </p>
-            {user ? (
+            {authLoading ? <p className="mt-3 text-sm text-muted-foreground">Loading your account…</p> : user ? (
               <div className="mt-4 space-y-3">
                 {mine?.registered ? (
                   <p className="rounded-lg bg-muted p-3 text-xs">

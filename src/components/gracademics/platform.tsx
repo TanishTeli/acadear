@@ -26,6 +26,7 @@ import {
   Info,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AuthAction } from "./auth-action";
 import logo from "@/assets/acadear-symbol.png.asset.json";
 import fullLogo from "@/assets/acadear-logo.png.asset.json";
 import { opportunities, students } from "@/lib/demo-data";
@@ -367,17 +368,20 @@ export function OpportunityCard({
         </div>
         <div className="flex items-center gap-2">
           <span className={`type-tag ${o.tone}`}>{o.type}</span>
-          <Button
+          <AuthAction
             variant="ghost"
             size="icon"
             className="h-7 w-7 text-muted-foreground"
-            title="Save opportunity — log in"
-            asChild
+            title="Save opportunity"
+            returnTo="/opportunities"
+            demo={{
+              title: "This is a demo listing",
+              description: "Sample listings can't be saved. Open a real opportunity to save or register.",
+              link: { to: "/opportunities", label: "Browse opportunities" },
+            }}
           >
-            <Link to="/login" search={{ redirect: "/opportunities" }}>
-              <Bookmark />
-            </Link>
-          </Button>
+            <Bookmark />
+          </AuthAction>
         </div>
       </div>
       <h3>
