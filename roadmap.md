@@ -16,4 +16,5 @@
 - [x] Add branded certificate PDF downloads and verify an actual downloaded file.
 
 ## Startup login correction
-- [ ] Prevent signed-in startup actions from reopening login, preserve the exact startup for signed-out learners, and verify both states.
+- [x] Prevent signed-in startup actions from reopening login; four session-action tests pass, and the signed-out return path is browser-verified.
+- [ ] Verify the startup action in the learner's live signed-in session — blocked because preview session minting could not match the requesting account; learner must sign in in the preview.
