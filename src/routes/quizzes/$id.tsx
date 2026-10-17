@@ -23,7 +23,7 @@ type Result = {
 
 function Play() {
   const { id } = Route.useParams();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const valid = /^[0-9a-f-]{36}$/i.test(id);
   const { data: quiz, isLoading } = useQuery({
     queryKey: ["quiz", id],

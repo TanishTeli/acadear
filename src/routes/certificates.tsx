@@ -15,7 +15,7 @@ export const Route = createFileRoute("/certificates")({
   component: Certificates,
 });
 function Certificates() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const records = useQuery({
     queryKey: ['my-certificates', user?.id],
     enabled: Boolean(user),

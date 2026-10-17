@@ -17,7 +17,7 @@ export const Route = createFileRoute("/quizzes/")({
 });
 
 function Quizzes() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const { data: quizzes, isLoading } = useQuery({
     queryKey: ["quizzes"],
     queryFn: async () =>

@@ -42,7 +42,7 @@ export const Route = createFileRoute("/opportunities/$id")({
 
 function Detail() {
   const { id } = Route.useParams();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const qc = useQueryClient();
   const [msg, setMsg] = useState("");
   const [note, setNote] = useState("");

@@ -22,7 +22,7 @@ export const Route = createFileRoute("/for-you")({
 type Pick = { id: string; title: string; category: string; deadline: string; reason: string };
 
 function ForYou() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const run = useServerFn(recommendOpportunities);
   const [about, setAbout] = useState("");
   const [busy, setBusy] = useState(false);
