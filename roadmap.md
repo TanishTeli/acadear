@@ -14,3 +14,6 @@
 - [x] Add Acadear phone installation with a manifest, mobile prompt, and preview-safe service worker.
 - [x] Start Lovable Cloud and verify the database connection without importing previous user data.
 - [x] Add branded certificate PDF downloads and verify an actual downloaded file.
+
+## Startup login correction
+- [ ] Prevent signed-in startup actions from reopening login, preserve the exact startup for signed-out learners, and verify both states.

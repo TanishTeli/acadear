@@ -1,7 +1,7 @@
 import { createFileRoute, Outlet, Link, useLocation } from "@tanstack/react-router";
 import { useState } from "react";
-import { Plus, Search, ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Search, ArrowUpRight } from "lucide-react";
+import { StartupAction } from "@/components/gracademics/startup-action";
 import {
   Shell,
   PageHeader,
@@ -35,12 +35,7 @@ function Startups() {
         kicker="STUDENT STARTUP LAUNCHPAD"
         description="Discover ideas, meet collaborators and turn a ‘what if’ into something real."
         action={
-          <Button asChild>
-            <Link to="/login" search={{ redirect: "/startups" }}>
-              <Plus />
-              Share your idea
-            </Link>
-          </Button>
+          <StartupAction intent="share" returnTo="/startups" />
         }
       />
       <div className="site-container page-main">
