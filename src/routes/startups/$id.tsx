@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, HeartHandshake } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { StartupAction } from "@/components/gracademics/startup-action";
 import { Shell, PageHeader, DemoNotice, EmptyState } from "@/components/gracademics/platform";
 import { ideas, pageHead } from "@/lib/demo-data";
 export const Route = createFileRoute("/startups/$id")({
@@ -62,11 +62,11 @@ function Idea() {
             <HeartHandshake size={28} className="text-primary" />
             <h2 className="mt-4 text-lg font-semibold">Build something together</h2>
             <p className="mt-3 text-xs leading-7 text-muted-foreground">
-              Real collaboration requests will be available with connected student accounts.
+              This demo idea is fictional. Explore student teams for real collaboration.
             </p>
-            <Button asChild className="mt-5 w-full">
-              <Link to="/login" search={{ redirect: "/startups" }}>Request to collaborate</Link>
-            </Button>
+            <div className="mt-5">
+              <StartupAction intent="collaborate" returnTo={`/startups/${id}`} />
+            </div>
           </aside>
         </div>
       </div>

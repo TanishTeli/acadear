@@ -14,3 +14,7 @@
 - [x] Add Acadear phone installation with a manifest, mobile prompt, and preview-safe service worker.
 - [x] Start Lovable Cloud and verify the database connection without importing previous user data.
 - [x] Add branded certificate PDF downloads and verify an actual downloaded file.
+
+## Startup login correction
+- [x] Prevent signed-in startup actions from reopening login; four session-action tests pass, and the signed-out return path is browser-verified.
+- [ ] Verify the startup action in the learner's live signed-in session — blocked because preview session minting could not match the requesting account; learner must sign in in the preview.
