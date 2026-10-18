@@ -37,6 +37,7 @@ import { ReminderBell } from "@/components/gracademics/reminders";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
+import { continuationPath } from "@/lib/student-profile";
 export const iconMap = {
   code: Code2,
   briefcase: BriefcaseBusiness,
@@ -166,7 +167,9 @@ function AccountMenu() {
     const next = sessionStorage.getItem("post_login");
     if (next) {
       sessionStorage.removeItem("post_login");
-      if (next !== here) navigate({ to: next, replace: true });
+      const profileNext = sessionStorage.getItem("profile_continue");
+      if (profileNext) navigate({ to: "/profile-setup", search: { redirect: continuationPath(profileNext) }, replace: true });
+      else if (next !== here) navigate({ to: continuationPath(next), replace: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
@@ -209,6 +212,7 @@ function AccountMenu() {
       {open && (
         <div className="absolute right-0 top-12 z-40 w-56 rounded-lg border bg-background p-2 text-sm shadow-sm">
           <p className="truncate px-3 py-2 text-xs text-muted-foreground">{name}</p>
+          <Link to="/my-profile" className="block rounded px-3 py-2 hover:bg-muted" onClick={() => setOpen(false)}>My Student Profile</Link>
           <Link
             to="/dashboard"
             className="block rounded px-3 py-2 hover:bg-muted"

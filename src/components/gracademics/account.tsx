@@ -5,11 +5,9 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { Shell, Brand } from "./platform";
+import { continuationPath } from "@/lib/student-profile";
 
-export const safePath = (p?: string | null) =>
-  p && p.startsWith("/") && !p.startsWith("//") && !/^\/(login|signup|forgot-password|reset-password)/.test(p)
-    ? p
-    : "/dashboard";
+export const safePath = continuationPath;
 
 export function AccountPage({
   mode,
@@ -39,11 +37,16 @@ export function AccountPage({
 
   const google = async () => {
     sessionStorage.setItem("post_login", target);
+    if (signup) sessionStorage.setItem("profile_continue", target);
     const r = await lovable.auth.signInWithOAuth("google", {
       redirect_uri: window.location.origin,
     });
     if (r.error) setMsg({ ok: false, text: "Google sign-in failed. Please try again." });
-    else if (!r.redirected) navigate({ to: target });
+    else if (!r.redirected) {
+      sessionStorage.removeItem("post_login");
+      if (signup) navigate({ to: "/profile-setup", search: { redirect: target } });
+      else navigate({ to: target });
+    }
   };
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -52,6 +55,7 @@ export function AccountPage({
     setMsg(null);
     try {
       if (signup) {
+        sessionStorage.setItem("profile_continue", target);
         const { data, error } = await supabase.auth.signUp({
           email: f.email,
           password: f.password,
@@ -61,8 +65,8 @@ export function AccountPage({
         if (data.user && data.user.identities?.length === 0) {
           setMsg({ ok: false, text: "An account with this email already exists. Please log in instead." });
         } else if (data.session) {
-          setMsg({ ok: true, text: "Account created! Taking you to your dashboard…" });
-          navigate({ to: target });
+          setMsg({ ok: true, text: "Account created! Let's complete your student profile…" });
+          navigate({ to: "/profile-setup", search: { redirect: target } });
         } else {
           setMsg({ ok: true, text: "Check your email to confirm your account, then log in." });
         }
