@@ -17,3 +17,4 @@
 - Certificate PDF exports capture the shared certificate only and prepare a Blob before a separate save action, preserving branding and mobile user activation.
 - The imported app now uses Lovable Cloud for its existing student records; initialization copies schema only, never former accounts or data.
 - Every sign-in-gated button uses the shared AuthAction control and pages wait for the session before showing a login link; signed-in learners must never be sent to login, and demo items must never claim to send real requests.
+- UI session state (useAuth) reads the locally stored session and clears only on SIGNED_OUT — a failed network user check must never make a signed-in learner look signed out.
