@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
+import { Link } from "@tanstack/react-router";
 
 /** Learner's registration profile, reused for one-click registration. */
 export function ProfileCard() {
@@ -13,8 +14,10 @@ export function ProfileCard() {
   const { data } = useQuery({
     queryKey: ["profile", user?.id],
     enabled: !!user,
-    queryFn: async () =>
-      (await supabase.from("profiles").select("display_name, college").eq("id", user!.id).maybeSingle()).data,
+    queryFn: async () => {
+      if (!user) return null;
+      return (await supabase.from("profiles").select("display_name, college").eq("id", user.id).maybeSingle()).data;
+    },
   });
   useEffect(() => {
     if (data) setF({ display_name: data.display_name ?? "", college: data.college ?? "" });
@@ -42,6 +45,7 @@ export function ProfileCard() {
         <input className="field mt-1" value={f.college} onChange={(e) => setF({ ...f, college: e.target.value })} maxLength={200} />
       </label>
       <Button type="submit">Save profile</Button>
+      <Link to="/my-profile" className="text-link md:col-span-3">Edit skills, interests and student profile →</Link>
       {saved && <p className="text-xs text-muted-foreground md:col-span-3">{saved}</p>}
     </form>
   );

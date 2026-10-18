@@ -12,7 +12,11 @@ import {
 import { TeamHub } from "@/components/gracademics/team-hub";
 import { AuthAction } from "@/components/gracademics/auth-action";
 import { students, pageHead } from "@/lib/demo-data";
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { getPublicStudents } from "@/lib/student-profile.functions";
+const studentOptions = queryOptions({ queryKey: ["public-students"], queryFn: () => getPublicStudents({ data: {} }) });
 export const Route = createFileRoute("/teams")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(studentOptions),
   head: () =>
     pageHead(
       "Find Your Team",
@@ -25,6 +29,8 @@ function Teams() {
   const [role, setRole] = useState("All roles");
   const [tab, setTab] = useState("Students");
   const location = useLocation();
+  const { data: realStudents } = useSuspenseQuery(studentOptions);
+  const realList = realStudents.filter(s => `${s.display_name} ${s.college} ${s.skills.join(" ")} ${s.interests.join(" ")}`.toLowerCase().includes(q.toLowerCase()) && (role === "All roles" || s.skills.includes(role)));
   if (location.pathname !== "/teams") return <Outlet />;
   const list = students.filter(
     (s) =>
@@ -45,10 +51,6 @@ function Teams() {
         }
       />
       <div className="site-container page-main">
-        <DemoNotice>
-          Demo community — these fictional profiles demonstrate team discovery. No invitations or
-          messaging are sent.
-        </DemoNotice>
         <div className="my-7 flex gap-2 border-b pb-3">
           {["Students", "Teams"].map((t) => (
             <Button key={t} variant={tab === t ? "secondary" : "ghost"} onClick={() => setTab(t)}>
@@ -73,24 +75,28 @@ function Teams() {
             value={role}
             onChange={(e) => setRole(e.target.value)}
           >
-            {["All roles", ...students.map((s) => s.role)].map((r) => (
+            {Array.from(new Set(["All roles", ...realStudents.flatMap(s => s.skills), ...students.map((s) => s.role)])).map((r) => (
               <option key={r}>{r}</option>
             ))}
           </select>
         </div>
         {tab === "Students" ? (
-          list.length ? (
+          <>
+          {realList.length > 0 && <div className="mb-8 grid gap-5 md:grid-cols-3">{realList.map(s => <article key={s.id} className="student-card"><div className="flex items-center gap-3"><div className="avatar-initials bg-primary/10 text-primary">{s.display_name?.split(" ").slice(0, 2).map(v => v[0]).join("")}</div><div className="min-w-0"><h3 className="break-words text-sm font-semibold">{s.display_name}</h3><p className="mt-1 break-words text-xs text-muted-foreground">{s.college} · {s.study_year || s.country}</p></div></div><div className="mt-4 flex flex-wrap gap-2">{s.skills.slice(0, 5).map(v => <span key={v} className="skill-tag">{v}</span>)}</div><p className="mt-4 text-xs text-muted-foreground">{s.interests.slice(0, 3).join(" · ")}</p><div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t pt-4"><span className="text-xs text-success">{s.available ? "Open to collaborate" : "Student"}</span><Link to="/students/$id" params={{ id: s.id }} className="text-link">View profile →</Link></div></article>)}</div>}
+          {list.length > 0 && <DemoNotice>Sample profiles below are fictional; no invitations or messages are sent to them.</DemoNotice>}
+          {list.length ? (
             <div className="grid gap-5 md:grid-cols-3">
               {list.map((s) => (
                 <StudentCard key={s.id} student={s} />
               ))}
             </div>
-          ) : (
+          ) : realList.length === 0 ? (
             <EmptyState
               title="No teammates found"
               description="Try searching for another skill or choose all roles."
             />
-          )
+          ) : null}
+          </>
         ) : (
           <TeamHub />
         )}
