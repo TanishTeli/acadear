@@ -57,6 +57,13 @@
       "when": 1792131104161,
       "tag": "0007_applicant_notification_link",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1792286916070,
+      "tag": "0008_student_profile_onboarding",
+      "breakpoints": true
     }
   ]
 }

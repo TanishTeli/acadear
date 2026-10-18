@@ -1,0 +1,22 @@
+ALTER TABLE public.profiles ADD COLUMN country text NOT NULL DEFAULT '', ADD COLUMN city text NOT NULL DEFAULT '', ADD COLUMN region text NOT NULL DEFAULT '', ADD COLUMN course text NOT NULL DEFAULT '', ADD COLUMN branch text NOT NULL DEFAULT '', ADD COLUMN study_year text NOT NULL DEFAULT '', ADD COLUMN bio text NOT NULL DEFAULT '', ADD COLUMN skills text[] NOT NULL DEFAULT '{}', ADD COLUMN interests text[] NOT NULL DEFAULT '{}', ADD COLUMN portfolio_url text NOT NULL DEFAULT '', ADD COLUMN available boolean NOT NULL DEFAULT true, ADD COLUMN profile_completed boolean NOT NULL DEFAULT false, ADD COLUMN is_public boolean NOT NULL DEFAULT false;
+ALTER TABLE public.profiles ADD CONSTRAINT profile_details_limits CHECK (char_length(display_name) <= 100 AND char_length(college) <= 200 AND char_length(country) <= 80 AND char_length(city) <= 100 AND char_length(region) <= 100 AND char_length(course) <= 120 AND char_length(branch) <= 120 AND char_length(study_year) <= 40 AND char_length(bio) <= 800 AND char_length(portfolio_url) <= 300 AND cardinality(skills) <= 20 AND cardinality(interests) <= 20);
+GRANT SELECT ON public.profiles TO anon;
+CREATE POLICY "completed public student profiles" ON public.profiles FOR SELECT TO anon, authenticated USING (profile_completed AND is_public);
+CREATE TABLE public.student_contacts (user_id uuid PRIMARY KEY, phone text NOT NULL DEFAULT '', updated_at timestamptz NOT NULL DEFAULT now(), CONSTRAINT phone_length CHECK (char_length(phone) <= 25));
+GRANT SELECT, INSERT, UPDATE ON public.student_contacts TO authenticated;
+GRANT ALL ON public.student_contacts TO service_role;
+ALTER TABLE public.student_contacts ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "read own contact" ON public.student_contacts FOR SELECT TO authenticated USING (auth.uid() = user_id);
+CREATE POLICY "insert own contact" ON public.student_contacts FOR INSERT TO authenticated WITH CHECK (auth.uid() = user_id);
+CREATE POLICY "update own contact" ON public.student_contacts FOR UPDATE TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
+CREATE OR REPLACE FUNCTION public.save_student_profile(_profile jsonb, _phone text) RETURNS void LANGUAGE plpgsql SECURITY INVOKER SET search_path = public AS $$ BEGIN
+IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Sign in to save your profile'; END IF;
+IF char_length(trim(coalesce(_profile->>'display_name',''))) < 2 OR char_length(trim(coalesce(_profile->>'country',''))) < 2 OR char_length(trim(coalesce(_profile->>'college',''))) < 2 OR jsonb_array_length(coalesce(_profile->'skills','[]')) < 1 OR jsonb_array_length(coalesce(_profile->'interests','[]')) < 1 THEN RAISE EXCEPTION 'Complete your name, country, college, skills and interests'; END IF;
+IF coalesce(_phone,'') <> '' AND _phone !~ '^\+?[0-9 ()-]{7,25}$' THEN RAISE EXCEPTION 'Enter a valid phone number'; END IF;
+INSERT INTO public.student_contacts(user_id,phone) VALUES(auth.uid(),coalesce(_phone,'')) ON CONFLICT(user_id) DO UPDATE SET phone=excluded.phone,updated_at=now();
+INSERT INTO public.profiles(id,display_name,college,country,city,region,course,branch,study_year,bio,skills,interests,portfolio_url,available,profile_completed,is_public)
+VALUES(auth.uid(),trim(_profile->>'display_name'),trim(_profile->>'college'),trim(_profile->>'country'),coalesce(_profile->>'city',''),coalesce(_profile->>'region',''),coalesce(_profile->>'course',''),coalesce(_profile->>'branch',''),coalesce(_profile->>'study_year',''),coalesce(_profile->>'bio',''),ARRAY(SELECT jsonb_array_elements_text(_profile->'skills')),ARRAY(SELECT jsonb_array_elements_text(_profile->'interests')),coalesce(_profile->>'portfolio_url',''),coalesce((_profile->>'available')::boolean,true),true,coalesce((_profile->>'is_public')::boolean,false))
+ON CONFLICT(id) DO UPDATE SET display_name=excluded.display_name,college=excluded.college,country=excluded.country,city=excluded.city,region=excluded.region,course=excluded.course,branch=excluded.branch,study_year=excluded.study_year,bio=excluded.bio,skills=excluded.skills,interests=excluded.interests,portfolio_url=excluded.portfolio_url,available=excluded.available,profile_completed=true,is_public=excluded.is_public;
+END $$;
+REVOKE ALL ON FUNCTION public.save_student_profile(jsonb,text) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.save_student_profile(jsonb,text) TO authenticated;

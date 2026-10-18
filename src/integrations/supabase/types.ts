@@ -304,22 +304,61 @@ export type Database = {
       }
       profiles: {
         Row: {
+          available: boolean
+          bio: string
+          branch: string
+          city: string
           college: string | null
+          country: string
+          course: string
           created_at: string
           display_name: string | null
           id: string
+          interests: string[]
+          is_public: boolean
+          portfolio_url: string
+          profile_completed: boolean
+          region: string
+          skills: string[]
+          study_year: string
         }
         Insert: {
+          available?: boolean
+          bio?: string
+          branch?: string
+          city?: string
           college?: string | null
+          country?: string
+          course?: string
           created_at?: string
           display_name?: string | null
           id: string
+          interests?: string[]
+          is_public?: boolean
+          portfolio_url?: string
+          profile_completed?: boolean
+          region?: string
+          skills?: string[]
+          study_year?: string
         }
         Update: {
+          available?: boolean
+          bio?: string
+          branch?: string
+          city?: string
           college?: string | null
+          country?: string
+          course?: string
           created_at?: string
           display_name?: string | null
           id?: string
+          interests?: string[]
+          is_public?: boolean
+          portfolio_url?: string
+          profile_completed?: boolean
+          region?: string
+          skills?: string[]
+          study_year?: string
         }
         Relationships: []
       }
@@ -543,6 +582,24 @@ export type Database = {
           },
         ]
       }
+      student_contacts: {
+        Row: {
+          phone: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          phone?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          phone?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       team_members: {
         Row: {
           display_name: string
@@ -737,6 +794,10 @@ export type Database = {
         }[]
       }
       registration_count: { Args: { _id: string }; Returns: number }
+      save_student_profile: {
+        Args: { _phone: string; _profile: Json }
+        Returns: undefined
+      }
       start_quiz_attempt: { Args: { _quiz_id: string }; Returns: string }
       submit_quiz_attempt: {
         Args: { _answers: Json; _attempt_id: string }
