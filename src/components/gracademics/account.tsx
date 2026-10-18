@@ -31,8 +31,8 @@ export function AccountPage({
   // Already signed in? Skip the login/signup forms entirely.
   useEffect(() => {
     if (reset) return;
-    supabase.auth.getUser().then(({ data }) => {
-      if (data.user) navigate({ to: target, replace: true });
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session?.user) navigate({ to: target, replace: true });
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
