@@ -33,6 +33,8 @@ import { Route as VerifyCertificateRouteImport } from './routes/verify-certifica
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedHostRouteImport } from './routes/_authenticated/host'
+import { Route as AuthenticatedMyProfileRouteImport } from './routes/_authenticated/my-profile'
+import { Route as AuthenticatedProfileSetupRouteImport } from './routes/_authenticated/profile-setup'
 import { Route as AuthenticatedQuizBuilderRouteImport } from './routes/_authenticated/quiz-builder'
 import { Route as AuthenticatedRemindersRouteImport } from './routes/_authenticated/reminders'
 import { Route as CertificateIdRouteImport } from './routes/certificate.$id'
@@ -40,6 +42,7 @@ import { Route as OpportunitiesIdRouteImport } from './routes/opportunities/$id'
 import { Route as QuizzesIndexRouteImport } from './routes/quizzes/index'
 import { Route as QuizzesIdRouteImport } from './routes/quizzes/$id'
 import { Route as StartupsIdRouteImport } from './routes/startups/$id'
+import { Route as StudentsIdRouteImport } from './routes/students.$id'
 import { Route as TeamsIdRouteImport } from './routes/teams/$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -161,6 +164,17 @@ const AuthenticatedHostRoute = AuthenticatedHostRouteImport.update({
   path: '/host',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedMyProfileRoute = AuthenticatedMyProfileRouteImport.update({
+  id: '/my-profile',
+  path: '/my-profile',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedProfileSetupRoute =
+  AuthenticatedProfileSetupRouteImport.update({
+    id: '/profile-setup',
+    path: '/profile-setup',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedQuizBuilderRoute =
   AuthenticatedQuizBuilderRouteImport.update({
     id: '/quiz-builder',
@@ -197,6 +211,11 @@ const StartupsIdRoute = StartupsIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => StartupsRoute,
 } as any)
+const StudentsIdRoute = StudentsIdRouteImport.update({
+  id: '/students/$id',
+  path: '/students/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TeamsIdRoute = TeamsIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -227,12 +246,15 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/host': typeof AuthenticatedHostRoute
+  '/my-profile': typeof AuthenticatedMyProfileRoute
+  '/profile-setup': typeof AuthenticatedProfileSetupRoute
   '/quiz-builder': typeof AuthenticatedQuizBuilderRoute
   '/reminders': typeof AuthenticatedRemindersRoute
   '/certificate/$id': typeof CertificateIdRoute
   '/opportunities/$id': typeof OpportunitiesIdRoute
   '/quizzes/$id': typeof QuizzesIdRoute
   '/startups/$id': typeof StartupsIdRoute
+  '/students/$id': typeof StudentsIdRoute
   '/teams/$id': typeof TeamsIdRoute
   '/quizzes/': typeof QuizzesIndexRoute
 }
@@ -260,12 +282,15 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/host': typeof AuthenticatedHostRoute
+  '/my-profile': typeof AuthenticatedMyProfileRoute
+  '/profile-setup': typeof AuthenticatedProfileSetupRoute
   '/quiz-builder': typeof AuthenticatedQuizBuilderRoute
   '/reminders': typeof AuthenticatedRemindersRoute
   '/certificate/$id': typeof CertificateIdRoute
   '/opportunities/$id': typeof OpportunitiesIdRoute
   '/quizzes/$id': typeof QuizzesIdRoute
   '/startups/$id': typeof StartupsIdRoute
+  '/students/$id': typeof StudentsIdRoute
   '/teams/$id': typeof TeamsIdRoute
   '/quizzes': typeof QuizzesIndexRoute
 }
@@ -295,12 +320,15 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/host': typeof AuthenticatedHostRoute
+  '/_authenticated/my-profile': typeof AuthenticatedMyProfileRoute
+  '/_authenticated/profile-setup': typeof AuthenticatedProfileSetupRoute
   '/_authenticated/quiz-builder': typeof AuthenticatedQuizBuilderRoute
   '/_authenticated/reminders': typeof AuthenticatedRemindersRoute
   '/certificate/$id': typeof CertificateIdRoute
   '/opportunities/$id': typeof OpportunitiesIdRoute
   '/quizzes/$id': typeof QuizzesIdRoute
   '/startups/$id': typeof StartupsIdRoute
+  '/students/$id': typeof StudentsIdRoute
   '/teams/$id': typeof TeamsIdRoute
   '/quizzes/': typeof QuizzesIndexRoute
 }
@@ -330,12 +358,15 @@ export interface FileRouteTypes {
     | '/admin'
     | '/dashboard'
     | '/host'
+    | '/my-profile'
+    | '/profile-setup'
     | '/quiz-builder'
     | '/reminders'
     | '/certificate/$id'
     | '/opportunities/$id'
     | '/quizzes/$id'
     | '/startups/$id'
+    | '/students/$id'
     | '/teams/$id'
     | '/quizzes/'
   fileRoutesByTo: FileRoutesByTo
@@ -363,12 +394,15 @@ export interface FileRouteTypes {
     | '/admin'
     | '/dashboard'
     | '/host'
+    | '/my-profile'
+    | '/profile-setup'
     | '/quiz-builder'
     | '/reminders'
     | '/certificate/$id'
     | '/opportunities/$id'
     | '/quizzes/$id'
     | '/startups/$id'
+    | '/students/$id'
     | '/teams/$id'
     | '/quizzes'
   id:
@@ -397,12 +431,15 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
     | '/_authenticated/host'
+    | '/_authenticated/my-profile'
+    | '/_authenticated/profile-setup'
     | '/_authenticated/quiz-builder'
     | '/_authenticated/reminders'
     | '/certificate/$id'
     | '/opportunities/$id'
     | '/quizzes/$id'
     | '/startups/$id'
+    | '/students/$id'
     | '/teams/$id'
     | '/quizzes/'
   fileRoutesById: FileRoutesById
@@ -431,6 +468,7 @@ export interface RootRouteChildren {
   VerifyCertificateRoute: typeof VerifyCertificateRoute
   CertificateIdRoute: typeof CertificateIdRoute
   QuizzesIdRoute: typeof QuizzesIdRoute
+  StudentsIdRoute: typeof StudentsIdRoute
   QuizzesIndexRoute: typeof QuizzesIndexRoute
 }
 
@@ -604,6 +642,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedHostRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/my-profile': {
+      id: '/_authenticated/my-profile'
+      path: '/my-profile'
+      fullPath: '/my-profile'
+      preLoaderRoute: typeof AuthenticatedMyProfileRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/profile-setup': {
+      id: '/_authenticated/profile-setup'
+      path: '/profile-setup'
+      fullPath: '/profile-setup'
+      preLoaderRoute: typeof AuthenticatedProfileSetupRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/quiz-builder': {
       id: '/_authenticated/quiz-builder'
       path: '/quiz-builder'
@@ -653,6 +705,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StartupsIdRouteImport
       parentRoute: typeof StartupsRoute
     }
+    '/students/$id': {
+      id: '/students/$id'
+      path: '/students/$id'
+      fullPath: '/students/$id'
+      preLoaderRoute: typeof StudentsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/teams/$id': {
       id: '/teams/$id'
       path: '/$id'
@@ -667,6 +726,8 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedHostRoute: typeof AuthenticatedHostRoute
+  AuthenticatedMyProfileRoute: typeof AuthenticatedMyProfileRoute
+  AuthenticatedProfileSetupRoute: typeof AuthenticatedProfileSetupRoute
   AuthenticatedQuizBuilderRoute: typeof AuthenticatedQuizBuilderRoute
   AuthenticatedRemindersRoute: typeof AuthenticatedRemindersRoute
 }
@@ -675,6 +736,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedHostRoute: AuthenticatedHostRoute,
+  AuthenticatedMyProfileRoute: AuthenticatedMyProfileRoute,
+  AuthenticatedProfileSetupRoute: AuthenticatedProfileSetupRoute,
   AuthenticatedQuizBuilderRoute: AuthenticatedQuizBuilderRoute,
   AuthenticatedRemindersRoute: AuthenticatedRemindersRoute,
 }
@@ -740,6 +803,7 @@ const rootRouteChildren: RootRouteChildren = {
   VerifyCertificateRoute: VerifyCertificateRoute,
   CertificateIdRoute: CertificateIdRoute,
   QuizzesIdRoute: QuizzesIdRoute,
+  StudentsIdRoute: StudentsIdRoute,
   QuizzesIndexRoute: QuizzesIndexRoute,
 }
 export const routeTree = rootRouteImport
