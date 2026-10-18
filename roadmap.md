@@ -18,3 +18,9 @@
 ## Startup login correction
 - [x] Prevent signed-in startup actions from reopening login; four session-action tests pass, and the signed-out return path is browser-verified.
 - [ ] Verify the startup action in the learner's live signed-in session — blocked because preview session minting could not match the requesting account; learner must sign in in the preview.
+
+## Student onboarding and public profiles
+- [ ] Add validated personal, academic, skills and interest details with private contact storage.
+- [ ] Add first-signup onboarding and editable profiles while preserving sign-in destinations.
+- [ ] Show real student profiles in community discovery and individual profile pages.
+- [ ] Verify saving, public visibility, contact privacy and desktop/mobile layouts.
