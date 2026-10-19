@@ -1,4 +1,8 @@
 # Acadear branding update
+## Home after onboarding and team invitations
+- [ ] Send first-time profile completion to home.
+- [ ] Add real leader-to-student invitations with recipient accept/decline and an Open to collaborate switch.
+- [ ] Verify invitations, availability enforcement and onboarding destination.
 ## Exact certificate artwork and opening sequence
 - [x] Use the supplied seal artwork without redrawing it and verify the certificate and PDF — downloaded and visually checked.
 - [x] Show the animation from the first app frame without flashing page content; verify cold and repeat opens — initial HTML and reload checked; phone-controlled native screen cannot be removed.
