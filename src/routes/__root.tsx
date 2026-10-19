@@ -13,6 +13,8 @@ import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { InstallPrompt } from "@/components/gracademics/install-prompt";
 import { SplashScreen } from "@/components/gracademics/splash-screen";
+import splashSymbol from "@/assets/acadear-splash-symbol.png.asset.json";
+import splashWord from "@/assets/acadear-wordmark.png.asset.json";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -101,6 +103,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/icons/acadear-180.png" },
+      { rel: "preload", as: "image", href: splashSymbol.url },
+      { rel: "preload", as: "image", href: splashWord.url },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -122,7 +126,9 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <SplashScreen />
         {children}
+        <noscript><style>{".acadear-splash { display: none; }"}</style></noscript>
         <Scripts />
       </body>
     </html>
@@ -138,7 +144,6 @@ function RootComponent() {
       <Outlet />
       <Toaster />
       <InstallPrompt />
-      <SplashScreen />
     </QueryClientProvider>
   );
 }

@@ -568,13 +568,13 @@ export function Certificate({
               {data ? "Acadear" : "Acadear (sample)"}
             </span>
           </div>
-          <CertSeal logoUrl={certSymbol.url} />
+          <CertSeal />
           <div className="cert-verification">
             <QRCodeSVG
               value={`${origin}/verify-certificate?id=${certId}`}
               size={128}
-              fgColor="#20254A"
-              style={{ width: "7cqw", height: "7cqw" }}
+              fgColor="currentColor"
+              className="cert-qr"
             />
             <p>
               Scan to verify

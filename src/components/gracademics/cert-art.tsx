@@ -1,4 +1,6 @@
-/** Decorative certificate artwork (filled icons, scalloped seal with laurels). */
+import referenceSeal from "@/assets/acadear-certificate-reference-seal.png.asset.json";
+
+/** Filled certificate icons and the user's original seal artwork. */
 export function CertIcon({ kind }: { kind: "date" | "mode" | "people" }) {
   if (kind === "date")
     return (
@@ -29,44 +31,10 @@ export function CertIcon({ kind }: { kind: "date" | "mode" | "people" }) {
   );
 }
 
-function Laurel() {
-  const cx = 100, cy = 72, R = 66;
-  const leaves = [];
-  for (let i = 0; i < 7; i++) {
-    const a = ((118 + i * 16) * Math.PI) / 180;
-    const x = cx + R * Math.cos(a);
-    const y = cy + R * Math.sin(a);
-    const deg = (a * 180) / Math.PI + 90;
-    leaves.push(<ellipse key={`o${i}`} cx={x - 6 * Math.cos(a)} cy={y - 6 * Math.sin(a)} rx="3.4" ry="8" transform={`rotate(${deg - 35} ${x - 6 * Math.cos(a)} ${y - 6 * Math.sin(a)})`} />);
-    leaves.push(<ellipse key={`i${i}`} cx={x + 6 * Math.cos(a)} cy={y + 6 * Math.sin(a)} rx="3.4" ry="8" transform={`rotate(${deg + 35} ${x + 6 * Math.cos(a)} ${y + 6 * Math.sin(a)})`} />);
-  }
-  return (
-    <g className="cert-laurel-g">
-      <path d={`M ${cx + R * Math.cos((112 * Math.PI) / 180)} ${cy + R * Math.sin((112 * Math.PI) / 180)} A ${R} ${R} 0 0 1 ${cx + R * Math.cos((222 * Math.PI) / 180)} ${cy + R * Math.sin((222 * Math.PI) / 180)}`} fill="none" stroke="currentColor" strokeWidth="1.6" />
-      {leaves}
-    </g>
-  );
-}
-
-export function CertSeal({ logoUrl }: { logoUrl: string }) {
-  const bumps = Array.from({ length: 22 }, (_, i) => {
-    const a = (i / 22) * Math.PI * 2;
-    return <circle key={i} cx={100 + 47 * Math.cos(a)} cy={72 + 47 * Math.sin(a)} r="9" />;
-  });
+export function CertSeal() {
   return (
     <div className="cert-seal" aria-label="ACADEAR seal">
-      <svg viewBox="0 0 200 144" aria-hidden="true">
-        <g className="cert-laurel-svg" fill="currentColor">
-          <Laurel />
-          <g transform="translate(200 0) scale(-1 1)"><Laurel /></g>
-        </g>
-        <g className="cert-seal-shape">
-          {bumps}
-          <circle cx="100" cy="72" r="49" />
-        </g>
-        <circle cx="100" cy="72" r="37" fill="none" stroke="#ffffff" strokeWidth="2.6" />
-      </svg>
-      <img src={logoUrl} alt="" />
+      <img src={referenceSeal.url} width={490} height={328} alt="" />
     </div>
   );
 }

@@ -650,11 +650,9 @@
 .cert-signature-rule { width: 70%; margin: .3cqw auto .6cqw; border-top: .12cqw solid var(--deep); }
 .cert-signature strong { font-weight: 700; }
 .cert-signature > span:last-child { color: var(--primary); }
-.cert-seal { position: relative; width: 16.5cqw; margin: 0 auto; }
-.cert-seal svg { width: 100%; height: auto; display: block; overflow: visible; }
-.cert-laurel-svg { color: var(--lavender); }
-.cert-seal-shape { fill: var(--primary); }
-.cert-seal img { position: absolute; left: 50%; top: 50%; width: 4.6cqw; height: auto; transform: translate(-50%, -52%); filter: brightness(0) invert(1); }
+.cert-seal { width: 21cqw; margin: 0 auto; }
+.cert-seal img { width: 100%; height: auto; display: block; }
+.cert-qr { width: 9cqw; height: 9cqw; flex-shrink: 0; color: var(--foreground); }
 .cert-verification { display: flex; justify-content: center; align-items: center; gap: 1.5cqw; text-align: left; font-size: 1.45cqw; line-height: 1.6; color: var(--primary); }
 .cert-verification em { font-style: italic; white-space: nowrap; }
 .certificate .cert-demo { position: absolute; left: auto; right: 4%; top: 15%; bottom: auto; font-size: 1cqw; font-weight: 700; color: var(--destructive); opacity: .7; }
