@@ -1,0 +1,13 @@
+ALTER TABLE public.student_contacts ADD COLUMN IF NOT EXISTS gender text NOT NULL DEFAULT '';
+CREATE OR REPLACE FUNCTION public.save_student_profile(_profile jsonb, _phone text)
+ RETURNS void LANGUAGE plpgsql SET search_path TO 'public'
+AS $function$ BEGIN
+IF auth.uid() IS NULL THEN RAISE EXCEPTION 'Sign in to save your profile'; END IF;
+IF char_length(trim(coalesce(_profile->>'display_name',''))) < 2 OR char_length(trim(coalesce(_profile->>'country',''))) < 2 OR char_length(trim(coalesce(_profile->>'college',''))) < 2 OR jsonb_array_length(coalesce(_profile->'skills','[]')) < 1 OR jsonb_array_length(coalesce(_profile->'interests','[]')) < 1 THEN RAISE EXCEPTION 'Complete your name, country, college, skills and interests'; END IF;
+IF coalesce(_profile->>'gender','') NOT IN ('Male','Female','Non-binary','Prefer not to say') THEN RAISE EXCEPTION 'Choose your gender'; END IF;
+IF coalesce(_phone,'') <> '' AND _phone !~ '^\+?[0-9 ()-]{7,25}$' THEN RAISE EXCEPTION 'Enter a valid phone number'; END IF;
+INSERT INTO public.student_contacts(user_id,phone,gender) VALUES(auth.uid(),coalesce(_phone,''),_profile->>'gender') ON CONFLICT(user_id) DO UPDATE SET phone=excluded.phone,gender=excluded.gender,updated_at=now();
+INSERT INTO public.profiles(id,display_name,college,country,city,region,course,branch,study_year,bio,skills,interests,portfolio_url,available,profile_completed,is_public)
+VALUES(auth.uid(),trim(_profile->>'display_name'),trim(_profile->>'college'),trim(_profile->>'country'),coalesce(_profile->>'city',''),coalesce(_profile->>'region',''),coalesce(_profile->>'course',''),coalesce(_profile->>'branch',''),coalesce(_profile->>'study_year',''),coalesce(_profile->>'bio',''),ARRAY(SELECT jsonb_array_elements_text(_profile->'skills')),ARRAY(SELECT jsonb_array_elements_text(_profile->'interests')),coalesce(_profile->>'portfolio_url',''),coalesce((_profile->>'available')::boolean,true),true,coalesce((_profile->>'is_public')::boolean,false))
+ON CONFLICT(id) DO UPDATE SET display_name=excluded.display_name,college=excluded.college,country=excluded.country,city=excluded.city,region=excluded.region,course=excluded.course,branch=excluded.branch,study_year=excluded.study_year,bio=excluded.bio,skills=excluded.skills,interests=excluded.interests,portfolio_url=excluded.portfolio_url,available=excluded.available,profile_completed=true,is_public=excluded.is_public;
+END $function$;
