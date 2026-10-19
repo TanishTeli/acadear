@@ -16,7 +16,7 @@ export const Route = createFileRoute("/$category")({
     const c = categoryBySlug(params.category);
     if (!c)
       return {
-        meta: [{ title: "Not found | ACADEAR" }, { name: "robots", content: "noindex" }],
+        meta: [...pageHead("Category not found", "This opportunity category is not available on ACADEAR.").meta, { name: "robots", content: "noindex" }],
       };
     return pageHead(
       `${c.label} for Students`,
