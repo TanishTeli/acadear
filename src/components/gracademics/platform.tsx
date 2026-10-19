@@ -30,6 +30,7 @@ import { Button } from "@/components/ui/button";
 import { AuthAction } from "./auth-action";
 import logo from "@/assets/acadear-symbol.png.asset.json";
 import wordmark from "@/assets/acadear-wordmark.png.asset.json";
+import certSymbol from "@/assets/acadear-splash-symbol.png.asset.json";
 import { opportunities, students } from "@/lib/demo-data";
 import { CATEGORIES } from "@/lib/categories";
 import { useAuth } from "@/lib/auth";
@@ -485,11 +486,11 @@ export function Certificate({
       <span className="cert-ribbon cert-ribbon-br" aria-hidden="true" />
       <div className="cert-sheet">
         <div className="cert-watermark" aria-hidden="true">
-          <img src={logo.url} alt="" />
+          <img src={certSymbol.url} alt="" />
         </div>
         <header className="cert-top">
           <div className="cert-brand">
-            <img className="cert-brand-symbol" src={logo.url} alt="" />
+            <img className="cert-brand-symbol" src={certSymbol.url} alt="" />
             <div>
               <img className="cert-brand-word" src={wordmark.url} alt="ACADEAR" />
               <p className="cert-brand-tag">Learn&nbsp;&nbsp;•&nbsp;&nbsp;Collaborate&nbsp;&nbsp;•&nbsp;&nbsp;Build</p>
@@ -556,7 +557,7 @@ export function Certificate({
           </div>
           <div className="cert-seal" aria-label="ACADEAR seal">
             <Wheat className="cert-laurel" />
-            <span className="cert-seal-badge"><img src={logo.url} alt="" /></span>
+            <span className="cert-seal-badge"><img src={certSymbol.url} alt="" /></span>
             <Wheat className="cert-laurel cert-laurel-r" />
           </div>
           <div className="cert-verification">
