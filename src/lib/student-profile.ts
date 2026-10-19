@@ -3,7 +3,9 @@ import { z } from "zod";
 const short = (max: number) => z.string().trim().max(max);
 export const INTERESTS = ["AI & Machine Learning", "Web Development", "App Development", "Cloud Computing", "Cybersecurity", "Data Science", "UI/UX Design", "Startups", "Public Speaking", "Content Creation", "Photography", "Game Development", "Hackathons", "Internships", "Workshops", "Networking"];
 export const SKILLS = ["Python", "JavaScript", "React", "HTML & CSS", "Java", "C++", "SQL", "Figma", "Flutter", "Communication", "Leadership", "Writing", "Video Editing", "Research"];
+export const GENDERS = ["Male", "Female", "Non-binary", "Prefer not to say"] as const;
 export const profileSchema = z.object({
+  gender: z.enum(GENDERS, { message: "Choose your gender." }),
   display_name: short(100).min(2, "Enter your full name."),
   country: short(80).min(2, "Choose your country."),
   region: short(100).min(2, "Choose your state / region."),
@@ -20,6 +22,6 @@ export const profileSchema = z.object({
   available: z.boolean(), is_public: z.boolean(),
 });
 export type StudentProfileInput = z.infer<typeof profileSchema>;
-export const blankProfile: StudentProfileInput = { display_name: "", country: "", city: "", region: "", college: "", course: "", branch: "", study_year: "", bio: "", phone: "", skills: [], interests: [], portfolio_url: "", available: true, is_public: true };
+export const blankProfile = { gender: "" as unknown as StudentProfileInput["gender"], display_name: "", country: "", city: "", region: "", college: "", course: "", branch: "", study_year: "", bio: "", phone: "", skills: [], interests: [], portfolio_url: "", available: true, is_public: true } satisfies StudentProfileInput;
 export const publicProfileColumns = "id,display_name,college,country,city,region,course,branch,study_year,bio,skills,interests,portfolio_url,available" as const;
 export const continuationPath = (value?: string | null) => value && value.startsWith("/") && !value.startsWith("//") && !value.includes("\\") && !/^\/(login|signup|forgot-password|reset-password|profile-setup|my-profile)/.test(value) ? value : "/dashboard";

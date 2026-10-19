@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
 import { InstallPrompt } from "@/components/gracademics/install-prompt";
+import { SplashScreen } from "@/components/gracademics/splash-screen";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -104,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750;800&family=Caveat:wght@600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750;800&family=Caveat:wght@600&family=Kalam:wght@700&family=Great+Vibes&display=swap",
       },
     ],
   }),
@@ -137,6 +138,7 @@ function RootComponent() {
       <Outlet />
       <Toaster />
       <InstallPrompt />
+      <SplashScreen />
     </QueryClientProvider>
   );
 }
