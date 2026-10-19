@@ -657,7 +657,7 @@
 .cert-seal-badge img { width: 5.4cqw; height: auto; filter: brightness(0) invert(1); }
 .cert-verification { display: flex; justify-content: center; align-items: center; gap: 1.5cqw; text-align: left; font-size: 1.45cqw; line-height: 1.6; color: var(--primary); }
 .cert-verification em { font-style: italic; }
-.certificate .cert-demo { position: absolute; left: 0; right: 0; top: auto; bottom: 4.5%; font-size: 1cqw; font-weight: 700; color: var(--destructive); opacity: .7; }
+.certificate .cert-demo { position: absolute; left: auto; right: 4%; top: 15%; bottom: auto; font-size: 1cqw; font-weight: 700; color: var(--destructive); opacity: .7; }
 .cert-tagline { font-size: 1.15cqw; letter-spacing: .3cqw; color: var(--primary); margin-top: .6%; }
 .prose-content {
   max-width: 760px;
