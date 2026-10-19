@@ -24,3 +24,8 @@
 - [x] Add first-signup onboarding and editable profiles while preserving sign-in destinations.
 - [x] Show real student profiles in community discovery and individual profile pages.
 - [x] Verify saving, public visibility, contact privacy and desktop/mobile layouts — signup to Teams, public readback, owner edits and privacy toggle passed; 31 focused tests passed.
+## Gender, email verification, app icon and certificate v2
+- [x] Add required private gender field to student profiles.
+- [x] Require email verification before sign-in (fake domains rejected).
+- [x] Bigger home-screen icons and animated logo splash on app open.
+- [x] Certificate redesign matching the supplied reference.
