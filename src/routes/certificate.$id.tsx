@@ -31,7 +31,7 @@ function CertificatePage() {
         ) : !data ? (
           <EmptyState title="Certificate not found" description="Check the ID and try again." />
         ) : (
-          <div className="mx-auto max-w-4xl">
+          <div className="mx-auto max-w-5xl">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <Link to="/verify-certificate" search={{ id }} className="text-link">
                 Verify this ID
