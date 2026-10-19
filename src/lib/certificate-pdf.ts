@@ -6,6 +6,8 @@ export async function createCertificatePdf(element: HTMLElement) {
   await document.fonts.ready;
   const clone = element.cloneNode(true) as HTMLElement;
   clone.style.width = '1120px';
+  clone.querySelectorAll<HTMLElement>('.certificate').forEach((c) => c.style.setProperty('--cert-scale', '1'));
+  if (clone.classList.contains('certificate')) clone.style.setProperty('--cert-scale', '1');
   clone.style.maxWidth = 'none';
   clone.style.position = 'fixed';
   clone.style.left = '-12000px';
