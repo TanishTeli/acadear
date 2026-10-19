@@ -451,12 +451,12 @@
   gap: 65px;
   align-items: center;
 }
-.feature-band h2 {
+.feature-band > div:not(.certificate) h2 {
   font-size: 27px;
   line-height: 1.35;
   margin-top: 12px;
 }
-.feature-band p {
+.feature-band > div:not(.certificate) p {
   font-size: 13px;
   line-height: 1.8;
   color: var(--muted-foreground);
@@ -821,7 +821,7 @@
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .feature-band h2 {
+  .feature-band > div:not(.certificate) h2 {
     font-size: 24px;
   }
   .footer-grid {
