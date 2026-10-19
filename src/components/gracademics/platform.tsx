@@ -24,11 +24,11 @@ import {
   HeartHandshake,
   Check,
   Info,
+  Wheat,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AuthAction } from "./auth-action";
 import logo from "@/assets/acadear-symbol.png.asset.json";
-import fullLogo from "@/assets/acadear-logo.png.asset.json";
 import wordmark from "@/assets/acadear-wordmark.png.asset.json";
 import { opportunities, students } from "@/lib/demo-data";
 import { CATEGORIES } from "@/lib/categories";
