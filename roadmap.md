@@ -1,4 +1,8 @@
 # Acadear branding update
+## Exact certificate artwork and opening sequence
+- [ ] Use the supplied seal artwork without redrawing it and verify the certificate and PDF.
+- [ ] Show the animation from the first app frame without flashing page content; verify cold and repeat opens.
+
 - [x] Import the supplied project while preserving its existing experience.
 - [x] Replace the brand name, logo, and favicon.
 - [x] Update certificate branding using the supplied reference.
