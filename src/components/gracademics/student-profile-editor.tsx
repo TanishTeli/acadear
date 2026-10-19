@@ -20,7 +20,16 @@ export function StudentProfileEditor({ initial, redirect, editing = false }: { i
   const navigate = useNavigate();
   const qc = useQueryClient();
   const update = <K extends keyof StudentProfileInput>(key: K, value: StudentProfileInput[K]) => setForm(f => ({ ...f, [key]: value }));
-  const field = (key: "display_name" | "country" | "city" | "region" | "college" | "course" | "branch" | "phone" | "portfolio_url", label: string, required = false, placeholder?: string) => <label className="block text-sm font-medium">{label}{!required && <span className="ml-2 text-xs font-normal text-muted-foreground">Optional</span>}<input className="field mt-2" value={form[key]} required={required} type={key === "phone" ? "tel" : key === "portfolio_url" ? "url" : "text"} maxLength={key === "phone" ? 25 : key === "college" ? 200 : key === "portfolio_url" ? 300 : key === "display_name" || key === "city" || key === "region" ? 100 : key === "country" ? 80 : 120} placeholder={placeholder} onChange={e => update(key, e.target.value)} /></label>;
+  const field = (key: "display_name" | "college" | "course" | "branch" | "phone" | "portfolio_url", label: string, required = false, placeholder?: string) => <label className="block text-sm font-medium">{label}{!required && <span className="ml-2 text-xs font-normal text-muted-foreground">Optional</span>}<input className="field mt-2" value={form[key]} required={required} type={key === "phone" ? "tel" : key === "portfolio_url" ? "url" : "text"} maxLength={key === "phone" ? 25 : key === "college" ? 200 : key === "portfolio_url" ? 300 : key === "display_name" ? 100 : 120} placeholder={placeholder} onChange={e => update(key, e.target.value)} /></label>;
+  const states = statesOf(form.country);
+  const districts = districtsOf(form.region);
+  const locationFields = <>
+    <label className="block text-sm font-medium">Country<select className="field mt-2" required value={form.country} onChange={e => setForm(f => ({ ...f, country: e.target.value, region: "", city: "" }))}><option value="">Select country</option>{COUNTRIES.map(c => <option key={c}>{c}</option>)}</select></label>
+    <label className="block text-sm font-medium">State / region<select className="field mt-2" required value={form.region} disabled={!form.country} onChange={e => setForm(f => ({ ...f, region: e.target.value, city: "" }))}><option value="">{form.country ? "Select state / region" : "Choose a country first"}</option>{states.map(s => <option key={s}>{s}</option>)}</select></label>
+    {districts.length > 0
+      ? <label className="block text-sm font-medium">District<select className="field mt-2" required value={form.city} disabled={!form.region} onChange={e => update("city", e.target.value)}><option value="">{form.region ? "Select district" : "Choose a state first"}</option>{districts.map(d => <option key={d}>{d}</option>)}</select></label>
+      : <label className="block text-sm font-medium">City / district<input className="field mt-2" required value={form.city} maxLength={100} placeholder="Your city or district" onChange={e => update("city", e.target.value)} /></label>}
+  </>;
   const toggle = (key: "skills" | "interests", value: string) => {
     if (!form[key].includes(value) && form[key].length >= 20) return setError("Choose up to 20 items.");
     update(key, form[key].includes(value) ? form[key].filter(v => v !== value) : [...form[key], value]);
