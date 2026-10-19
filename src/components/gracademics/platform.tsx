@@ -581,7 +581,7 @@ export function Certificate({
               <br />
               this certificate
               <br />
-              <em>{origin ? new URL(origin).hostname.split(".")[0].replace(/^(id-)?preview--/, "") : "acadear"}/verify</em>
+              <em>{origin ? (new URL(origin).hostname.split(".")[0] ?? "acadear").replace(/^(id-)?preview--/, "") : "acadear"}/verify</em>
             </p>
           </div>
         </footer>
