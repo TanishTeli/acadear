@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { blankProfile, profileSchema, publicProfileColumns, continuationPath } from "./student-profile";
-const valid = { ...blankProfile, display_name: "Tanish Teli", country: "India", college: "Student College", skills: ["React"], interests: ["Web Development"], phone: "+91 98765 43210" };
+const valid = { ...blankProfile, display_name: "Tanish Teli", country: "India", region: "Maharashtra", city: "Mumbai", college: "Student College", course: "B.Tech", branch: "Computer Science", study_year: "2nd year", skills: ["React"], interests: ["Web Development"], phone: "+91 98765 43210" };
 describe("student profile rules", () => {
-  it("requires name, country, college, skills and interests", () => {
-    for (const field of ["display_name", "country", "college", "skills", "interests"] as const) {
+  it("requires name, location, academics, skills and interests", () => {
+    for (const field of ["display_name", "country", "region", "city", "college", "course", "branch", "study_year", "skills", "interests"] as const) {
       expect(profileSchema.safeParse({ ...valid, [field]: Array.isArray(valid[field]) ? [] : "" }).success).toBe(false);
     }
     expect(profileSchema.safeParse(valid).success).toBe(true);
