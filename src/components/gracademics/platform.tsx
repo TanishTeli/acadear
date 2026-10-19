@@ -478,10 +478,22 @@ export function Certificate({
 }) {
   const [origin, setOrigin] = useState("");
   useEffect(() => setOrigin(window.location.origin), []);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const fit = () => setScale(el.clientWidth / 1120 || 1);
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   if (data) type = data.kind;
   const certId = data?.id ?? "ACA-DEMO-000001";
   return (
-    <div className={`certificate ${mini ? "certificate-mini" : ""}`}>
+    <div ref={boxRef} className={`certificate ${mini ? "certificate-mini" : ""}`} style={{ ["--cert-scale" as string]: scale }}>
+      <div className="cert-canvas">
       <span className="cert-ribbon cert-ribbon-tl" aria-hidden="true" />
       <span className="cert-ribbon cert-ribbon-br" aria-hidden="true" />
       <div className="cert-sheet">
@@ -579,6 +591,7 @@ export function Certificate({
         {!data && <div className="cert-demo">DEMO — NOT A REAL CERTIFICATE</div>}
         {data?.revoked && <div className="cert-demo">REVOKED</div>}
         <p className="cert-tagline">ACADEAR&nbsp;&nbsp;•&nbsp;&nbsp;BUILDING TOMORROW’S LEADERS</p>
+      </div>
       </div>
     </div>
   );
