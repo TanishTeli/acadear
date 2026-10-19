@@ -56,6 +56,7 @@ export function AccountPage({
     try {
       if (signup) {
         sessionStorage.setItem("profile_continue", target);
+        sessionStorage.setItem("post_login", target);
         const { data, error } = await supabase.auth.signUp({
           email: f.email,
           password: f.password,
@@ -68,7 +69,7 @@ export function AccountPage({
           setMsg({ ok: true, text: "Account created! Let's complete your student profile…" });
           navigate({ to: "/profile-setup", search: { redirect: target } });
         } else {
-          setMsg({ ok: true, text: "Check your email to confirm your account, then log in." });
+          setMsg({ ok: true, text: `We sent a verification link to ${f.email}. Open it to confirm your email — then you can finish your student profile. (Check spam too.)` });
         }
       } else if (forgot) {
         const { error } = await supabase.auth.resetPasswordForEmail(f.email, {
@@ -88,7 +89,13 @@ export function AccountPage({
           email: f.email,
           password: f.password,
         });
-        if (error) throw error;
+        if (error) {
+          if (/not confirmed/i.test(error.message)) {
+            await supabase.auth.resend({ type: "signup", email: f.email, options: { emailRedirectTo: window.location.origin } });
+            throw new Error("Your email isn't verified yet. We've sent a fresh verification link — open it, then log in.");
+          }
+          throw error;
+        }
         navigate({ to: target });
       }
     } catch (err) {

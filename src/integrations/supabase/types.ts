@@ -584,16 +584,19 @@ export type Database = {
       }
       student_contacts: {
         Row: {
+          gender: string
           phone: string
           updated_at: string
           user_id: string
         }
         Insert: {
+          gender?: string
           phone?: string
           updated_at?: string
           user_id: string
         }
         Update: {
+          gender?: string
           phone?: string
           updated_at?: string
           user_id?: string

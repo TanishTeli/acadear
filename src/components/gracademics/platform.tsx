@@ -24,11 +24,13 @@ import {
   HeartHandshake,
   Check,
   Info,
+  Wheat,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AuthAction } from "./auth-action";
 import logo from "@/assets/acadear-symbol.png.asset.json";
-import fullLogo from "@/assets/acadear-logo.png.asset.json";
+import wordmark from "@/assets/acadear-wordmark.png.asset.json";
+import certSymbol from "@/assets/acadear-splash-symbol.png.asset.json";
 import { opportunities, students } from "@/lib/demo-data";
 import { CATEGORIES } from "@/lib/categories";
 import { useAuth } from "@/lib/auth";
@@ -480,43 +482,43 @@ export function Certificate({
   const certId = data?.id ?? "ACA-DEMO-000001";
   return (
     <div className={`certificate ${mini ? "certificate-mini" : ""}`}>
+      <span className="cert-ribbon cert-ribbon-tl" aria-hidden="true" />
+      <span className="cert-ribbon cert-ribbon-br" aria-hidden="true" />
       <div className="cert-sheet">
         <div className="cert-watermark" aria-hidden="true">
-          <img src={logo.url} alt="" />
+          <img src={certSymbol.url} alt="" />
         </div>
         <header className="cert-top">
-          <img className="cert-brand-logo" src={fullLogo.url} alt="ACADEAR" />
+          <div className="cert-brand">
+            <img className="cert-brand-symbol" src={certSymbol.url} alt="" />
+            <div>
+              <img className="cert-brand-word" src={wordmark.url} alt="ACADEAR" />
+              <p className="cert-brand-tag">Learn&nbsp;&nbsp;•&nbsp;&nbsp;Collaborate&nbsp;&nbsp;•&nbsp;&nbsp;Build</p>
+            </div>
+          </div>
           <p className="cert-id">
             {data ? "Certificate ID" : "Sample Certificate ID"}
             <br />
-            <strong>{certId}</strong>
+            <span>{certId}</span>
           </p>
         </header>
         <div className="cert-main">
           <h2>Certificate of {type}</h2>
-          <p className="cert-intro">This certificate is proudly presented to</p>
+          <p className="cert-intro">This is to certify that</p>
           <div className="recipient">{data?.recipient_name ?? draft?.learner ?? "Recipient Name"}</div>
           <p className="cert-copy">
-            {data
-              ? type === "Participation"
-                ? "has successfully participated in the"
-                : type === "Completion"
-                  ? "has successfully completed the"
-                  : type === "Achievement"
-                    ? "is recognized for outstanding achievement in the"
-                    : "is recognized for valuable contribution to the"
-              : type === "Participation"
+            {type === "Participation"
               ? "has successfully participated in the"
               : type === "Completion"
-                ? "has completed the sample programme for the"
+                ? "has successfully completed the"
                 : type === "Achievement"
-                  ? "is recognized for achievement in the sample"
-                  : "is recognized for contribution to the sample"}
+                  ? "is recognized for outstanding achievement in the"
+                  : "is recognized for valuable contribution to the"}
           </p>
           <div className="event-name">{data?.event_title ?? draft?.course ?? "Hack the Future – Student Hackathon"}</div>
-          <p className="cert-organizer">organized by {data?.organizer ?? "Acadear"}</p>
+          <p className="cert-organizer">organized by <strong>{data?.organizer ?? "Acadear"}</strong></p>
           <p className="cert-description">
-            {draft?.description || "Your dedication, creativity, and commitment to learning are truly appreciated."}
+            {draft?.description || "This certificate acknowledges your active participation, dedication and valuable contribution to the event."}
           </p>
         </div>
         <div className="cert-details">
@@ -524,7 +526,7 @@ export function Certificate({
             <CalendarDays />
             <p>
               <span>Event Date</span>
-              <strong>{data ? data.event_dates || "—" : "15 Sep 2026 – 17 Sep 2026"}</strong>
+              <strong>{data ? data.event_dates || "—" : "16 Sep 2026 – 17 Sep 2026"}</strong>
             </p>
           </div>
           <div>
@@ -544,42 +546,39 @@ export function Certificate({
         </div>
         <footer className="cert-bottom">
           <div className="cert-signature">
+            <span className="cert-signature-script">{data ? data.organizer : "Issuer Name"}</span>
             <span className="cert-signature-rule" />
             <strong>{data ? data.organizer : "Issuer Name"}</strong>
             <span>
-              {data ? "Issuing Organizer" : "Issuer Designation"}
+              {data ? (data.score ? `Score ${data.score}` : "Issuing Organizer") : "Event Coordinator"}
               <br />
-              {data
-                ? data.score
-                  ? `Score ${data.score} · digitally recorded`
-                  : "Digitally recorded on ACADEAR"
-                : "Acadear · not signed (sample)"}
+              {data ? "Acadear" : "Acadear (sample)"}
             </span>
           </div>
-          <div className="cert-seal" aria-label="ACADEAR decorative seal">
-            <span>❦</span>
-            <img src={logo.url} alt="" />
-            <span style={{ transform: "scaleX(-1)" }}>❦</span>
+          <div className="cert-seal" aria-label="ACADEAR seal">
+            <Wheat className="cert-laurel" />
+            <span className="cert-seal-badge"><img src={certSymbol.url} alt="" /></span>
+            <Wheat className="cert-laurel cert-laurel-r" />
           </div>
           <div className="cert-verification">
             <QRCodeSVG
               value={`${origin}/verify-certificate?id=${certId}`}
               size={128}
               fgColor="#20254A"
-              style={{ width: "6.5cqw", height: "6.5cqw" }}
+              style={{ width: "7cqw", height: "7cqw" }}
             />
             <p>
               Scan to verify
               <br />
               this certificate
               <br />
-              <span>/verify-certificate</span>
+              <em>{origin ? origin.replace(/^https?:\/\//, "") : "acadear"}/verify</em>
             </p>
           </div>
         </footer>
         {!data && <div className="cert-demo">DEMO — NOT A REAL CERTIFICATE</div>}
         {data?.revoked && <div className="cert-demo">REVOKED</div>}
-        <p className="cert-tagline">ACADEAR · Learn · Collaborate · Build</p>
+        <p className="cert-tagline">ACADEAR&nbsp;&nbsp;•&nbsp;&nbsp;BUILDING TOMORROW’S LEADERS</p>
       </div>
     </div>
   );

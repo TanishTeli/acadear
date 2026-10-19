@@ -8,10 +8,10 @@ import { profileSchema, publicProfileColumns } from "./student-profile";
 export const getMyStudentProfile = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const [profile, contact] = await Promise.all([
     context.supabase.from("profiles").select("*").eq("id", context.userId).maybeSingle(),
-    context.supabase.from("student_contacts").select("phone").eq("user_id", context.userId).maybeSingle(),
+    context.supabase.from("student_contacts").select("phone,gender").eq("user_id", context.userId).maybeSingle(),
   ]);
   if (profile.error || contact.error) throw new Error("Your profile could not be loaded. Please retry.");
-  return { profile: profile.data, phone: contact.data?.phone ?? "" };
+  return { profile: profile.data, phone: contact.data?.phone ?? "", gender: contact.data?.gender ?? "" };
 });
 export const saveStudentProfile = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => profileSchema.parse(input))
