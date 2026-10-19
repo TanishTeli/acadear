@@ -5,6 +5,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, Check, GraduationCap, UserRound, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { blankProfile, continuationPath, INTERESTS, SKILLS, profileSchema, type StudentProfileInput } from "@/lib/student-profile";
+import { COUNTRIES, statesOf, districtsOf } from "@/lib/location-data";
 import { saveStudentProfile, getMyStudentProfile } from "@/lib/student-profile.functions";
 import { Shell } from "./platform";
 
