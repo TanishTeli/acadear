@@ -15,6 +15,8 @@
 - Certificate AI drafts use a validated server function and a request-scoped Responses SDK provider; drafts remain editable and never issue a genuine certificate.
 - Phone installation uses a manifest and a generated worker with one production-only registrar; private pages and API responses are never cached.
 - Certificate PDF exports capture the shared certificate only and prepare a Blob before a separate save action, preserving branding and mobile user activation.
+- Certificate seal artwork is an imported CDN image rather than a procedural redraw, preserving the supplied artwork in every preview and PDF.
+- Render the launch overlay in the root document shell with preloaded logo images, preventing content flashes before hydration; dismiss it after the images are ready.
 - The imported app now uses Lovable Cloud for its existing student records; initialization copies schema only, never former accounts or data.
 - Every sign-in-gated button uses the shared AuthAction control and pages wait for the session before showing a login link; signed-in learners must never be sent to login, and demo items must never claim to send real requests.
 - UI session state (useAuth) reads the locally stored session and clears only on SIGNED_OUT — a failed network user check must never make a signed-in learner look signed out.
