@@ -30,6 +30,7 @@ import { Button } from "@/components/ui/button";
 import { AuthAction } from "./auth-action";
 import logo from "@/assets/acadear-symbol.png.asset.json";
 import wordmark from "@/assets/acadear-wordmark.png.asset.json";
+import { CertIcon, CertSeal } from "./cert-art";
 import certSymbol from "@/assets/acadear-splash-symbol.png.asset.json";
 import { opportunities, students } from "@/lib/demo-data";
 import { CATEGORIES } from "@/lib/categories";
@@ -535,21 +536,21 @@ export function Certificate({
         </div>
         <div className="cert-details">
           <div>
-            <CalendarDays />
+            <CertIcon kind="date" />
             <p>
               <span>Event Date</span>
               <strong>{data ? data.event_dates || "—" : "16 Sep 2026 – 17 Sep 2026"}</strong>
             </p>
           </div>
           <div>
-            <MapPin />
+            <CertIcon kind="mode" />
             <p>
               <span>Mode</span>
               <strong>{data?.mode ?? "Online"}</strong>
             </p>
           </div>
           <div>
-            <Users />
+            <CertIcon kind="people" />
             <p>
               <span>Eligibility</span>
               <strong>{data ? data.eligibility || "Open" : "College Students"}</strong>
@@ -567,11 +568,7 @@ export function Certificate({
               {data ? "Acadear" : "Acadear (sample)"}
             </span>
           </div>
-          <div className="cert-seal" aria-label="ACADEAR seal">
-            <Wheat className="cert-laurel" />
-            <span className="cert-seal-badge"><img src={certSymbol.url} alt="" /></span>
-            <Wheat className="cert-laurel cert-laurel-r" />
-          </div>
+          <CertSeal logoUrl={certSymbol.url} />
           <div className="cert-verification">
             <QRCodeSVG
               value={`${origin}/verify-certificate?id=${certId}`}
@@ -584,7 +581,7 @@ export function Certificate({
               <br />
               this certificate
               <br />
-              <em>{origin ? origin.replace(/^https?:\/\//, "") : "acadear"}/verify</em>
+              <em>{origin ? new URL(origin).hostname.split(".")[0].replace(/^(id-)?preview--/, "") : "acadear"}/verify</em>
             </p>
           </div>
         </footer>
