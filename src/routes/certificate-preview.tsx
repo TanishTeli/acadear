@@ -34,7 +34,7 @@ function Preview() {
           DEMO — NOT A REAL CERTIFICATE. The recipient and event are examples. No signature,
           verification QR or accreditation is fabricated.
         </DemoNotice>
-        <div className="mx-auto mt-7 max-w-4xl">
+        <div className="mx-auto mt-7 max-w-5xl">
           <CertificateWriter onChange={(description, learner, course) => setDraft({ description, learner, course })} />
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
             <div>
