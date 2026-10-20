@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { Shell, Brand } from "./platform";
 import { continuationPath } from "@/lib/student-profile";
+import { resolveStudentLogin } from "@/lib/login-destination";
 
 export const safePath = continuationPath;
 
@@ -25,13 +26,18 @@ export function AccountPage({
   const forgot = mode === "forgot";
   const reset = mode === "reset";
   const target = safePath(redirect);
+  const continueLogin = async (userId: string) => {
+    const to = await resolveStudentLogin(userId, target);
+    if (to === "/profile-setup") await navigate({ to, search: { redirect: target }, replace: true });
+    else await navigate({ to, replace: true });
+  };
 
   // Already signed in? Skip the login/signup forms entirely.
   useEffect(() => {
     if (reset) return;
-    supabase.auth.getSession().then(({ data }) => {
-      if (data.session?.user) navigate({ to: target, replace: true });
-    });
+    supabase.auth.getSession().then(async ({ data }) => {
+      if (data.session?.user) await continueLogin(data.session.user.id);
+    }).catch(() => setMsg({ ok: false, text: "Your student details could not be checked. Please try again." }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -41,11 +47,16 @@ export function AccountPage({
     const r = await lovable.auth.signInWithOAuth("google", {
       redirect_uri: window.location.origin,
     });
-    if (r.error) setMsg({ ok: false, text: "Google sign-in failed. Please try again." });
-    else if (!r.redirected) {
+    if (r.error) {
       sessionStorage.removeItem("post_login");
-      if (signup) navigate({ to: "/profile-setup", search: { redirect: target } });
-      else navigate({ to: target });
+      sessionStorage.removeItem("profile_continue");
+      setMsg({ ok: false, text: "Google sign-in failed. Please try again." });
+    }
+    else if (!r.redirected) {
+      try {
+        const { data } = await supabase.auth.getSession();
+        if (data.session?.user) await continueLogin(data.session.user.id);
+      } catch { setMsg({ ok: false, text: "Your student details could not be checked. Please try again." }); }
     }
   };
 
@@ -64,10 +75,12 @@ export function AccountPage({
         });
         if (error) throw error;
         if (data.user && data.user.identities?.length === 0) {
+          sessionStorage.removeItem("profile_continue");
+          sessionStorage.removeItem("post_login");
           setMsg({ ok: false, text: "An account with this email already exists. Please log in instead." });
         } else if (data.session) {
           setMsg({ ok: true, text: "Account created! Let's complete your student profile…" });
-          navigate({ to: "/profile-setup", search: { redirect: target } });
+          await continueLogin(data.session.user.id);
         } else {
           setMsg({ ok: true, text: `We sent a verification link to ${f.email}. Open it to confirm your email — then you can finish your student profile. (Check spam too.)` });
         }
@@ -85,7 +98,7 @@ export function AccountPage({
         if (error) throw error;
         navigate({ to: "/dashboard" });
       } else {
-        const { error } = await supabase.auth.signInWithPassword({
+        const { data, error } = await supabase.auth.signInWithPassword({
           email: f.email,
           password: f.password,
         });
@@ -96,7 +109,7 @@ export function AccountPage({
           }
           throw error;
         }
-        navigate({ to: target });
+        if (data.user) await continueLogin(data.user.id);
       }
     } catch (err) {
       setMsg({ ok: false, text: err instanceof Error ? err.message : "Something went wrong." });

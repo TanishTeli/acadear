@@ -41,6 +41,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { continuationPath } from "@/lib/student-profile";
+import { resolveStudentLogin } from "@/lib/login-destination";
 export const iconMap = {
   code: Code2,
   briefcase: BriefcaseBusiness,
@@ -164,18 +165,18 @@ function AccountMenu() {
   const qc = useQueryClient();
   const navigate = useNavigate();
   const here = useLocation().pathname;
-  // After Google sign-in returns to the home page, continue to the page the learner wanted.
+  // Saved completion, not an old signup marker, decides whether onboarding is needed.
   useEffect(() => {
-    if (!user) return;
-    const next = sessionStorage.getItem("post_login");
-    if (next) {
-      sessionStorage.removeItem("post_login");
-      const profileNext = sessionStorage.getItem("profile_continue");
-      if (profileNext) navigate({ to: "/profile-setup", search: { redirect: continuationPath(profileNext) }, replace: true });
-      else if (next !== here) navigate({ to: continuationPath(next), replace: true });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user]);
+    if (!user || ["/login", "/signup", "/forgot-password", "/reset-password", "/profile-setup", "/my-profile"].includes(here)) return;
+    let cancelled = false;
+    const requested = sessionStorage.getItem("post_login");
+    resolveStudentLogin(user.id, requested ?? here).then(to => {
+      if (cancelled || to === here) return;
+      if (to === "/profile-setup") navigate({ to, search: { redirect: continuationPath(requested ?? here) }, replace: true });
+      else navigate({ to, replace: true });
+    }).catch(() => { /* A failed read must never send an existing learner to onboarding. */ });
+    return () => { cancelled = true; };
+  }, [user?.id, here, navigate]);
   if (loading) return <div className="h-9 w-20" />;
   if (!user)
     return (
