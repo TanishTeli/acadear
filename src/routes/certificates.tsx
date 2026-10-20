@@ -21,7 +21,7 @@ function Certificates() {
     enabled: Boolean(user),
     queryFn: async () => {
       if (!user) return [];
-      const { data, error } = await supabase.from('certificates').select('id,event_title,kind,issued_at,revoked').eq('user_id', user.id).order('issued_at', { ascending: false });
+      const { data, error } = await supabase.from('certificates').select('id,recipient_name,event_title,kind,issued_at,revoked').eq('user_id', user.id).is('canonical_certificate_id', null).order('issued_at', { ascending: false });
       if (error) throw error;
       return data;
     },
@@ -82,7 +82,7 @@ function Certificates() {
           {authLoading ? <p className="mt-3 text-sm text-muted-foreground">Loading your account…</p> : user ? (
             records.isLoading ? <p className="mt-3 text-muted-foreground">Loading certificates…</p> :
             records.isError ? <p role="alert" className="mt-3 text-destructive">Could not load your certificates. Please refresh.</p> :
-            records.data?.length ? <div className="mt-5 divide-y">{records.data.map((record) => <div key={record.id} className="flex flex-wrap items-center justify-between gap-3 py-4"><div><h3 className="font-semibold">{record.event_title}</h3><p className="mt-1 text-xs text-muted-foreground">{record.kind} · {record.revoked ? 'Revoked' : 'Issued'} · {record.id}</p></div><Button variant="outline" asChild><Link to="/certificate/$id" params={{ id: record.id }}><Eye />View / download PDF</Link></Button></div>)}</div> :
+            records.data?.length ? <div className="mt-5 divide-y">{records.data.map((record) => <div key={record.id} className="flex flex-wrap items-center justify-between gap-3 py-4"><div className="min-w-0 break-words"><h3 className="font-semibold">{record.recipient_name}</h3><p className="mt-1 text-sm">{record.event_title}</p><p className="mt-1 text-xs text-muted-foreground">{record.kind} · {record.revoked ? 'Revoked' : 'Issued'} · {record.id}</p></div><Button variant="outline" asChild><Link to="/certificate/$id" params={{ id: record.id }}><Eye />View / download</Link></Button></div>)}</div> :
             <p className="mt-3 text-sm text-muted-foreground">No certificates issued yet.</p>
           ) : <>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">Sign in to view and download your issued certificates.</p>
