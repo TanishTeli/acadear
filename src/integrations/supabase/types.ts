@@ -17,6 +17,7 @@ export type Database = {
       certificates: {
         Row: {
           attempt_id: string | null
+          canonical_certificate_id: string | null
           eligibility: string | null
           event_dates: string | null
           event_title: string
@@ -36,6 +37,7 @@ export type Database = {
         }
         Insert: {
           attempt_id?: string | null
+          canonical_certificate_id?: string | null
           eligibility?: string | null
           event_dates?: string | null
           event_title: string
@@ -55,6 +57,7 @@ export type Database = {
         }
         Update: {
           attempt_id?: string | null
+          canonical_certificate_id?: string | null
           eligibility?: string | null
           event_dates?: string | null
           event_title?: string

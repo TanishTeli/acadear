@@ -15,6 +15,9 @@
 - Certificate AI drafts use a validated server function and a request-scoped Responses SDK provider; drafts remain editable and never issue a genuine certificate.
 - Phone installation uses a manifest and a generated worker with one production-only registrar; private pages and API responses are never cached.
 - Certificate PDF exports capture the shared certificate only and prepare a Blob before a separate save action, preserving branding and mobile user activation.
+- Certificate exports freeze full-size computed geometry before capture; PDF and PNG share one rasterization to avoid container-unit and offscreen blank captures.
+- Quiz certificates have a unique canonical learner/quiz record; older duplicate IDs remain verifiable aliases so existing links are not destroyed.
+- Certificate QR and sharing URLs use the public app origin, never the editor-preview host, so scans open the public certificate page.
 - Certificate seal artwork is an imported CDN image rather than a procedural redraw, preserving the supplied artwork in every preview and PDF.
 - Render the launch overlay in the root document shell with preloaded logo images, preventing content flashes before hydration; dismiss it after the images are ready.
 - The imported app now uses Lovable Cloud for its existing student records; initialization copies schema only, never former accounts or data.

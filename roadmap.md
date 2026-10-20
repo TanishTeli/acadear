@@ -1,4 +1,10 @@
 # Acadear branding update
+## Certificate corrections and sharing
+- [ ] Enforce one certificate per learner per quiz and retain existing certificate links.
+- [ ] Add name/ID verification with recipient names and download actions; show View certificate after quiz completion.
+- [ ] Fix certificate wording, QR placement/direct link, and nonblank PDF/image exports; add sharing.
+- [ ] Configure per-user LinkedIn posting, or clearly report any setup blocker.
+- [ ] Verify quiz replay, certificate search and exported files on phone and desktop.
 ## Returning-user login
 - [x] Use saved profile completion instead of stale signup markers; new students finish details once and returning students open Home.
 - [x] Run regression tests — 35 tests passed; login and signed-out setup checked without runtime errors; build OK.

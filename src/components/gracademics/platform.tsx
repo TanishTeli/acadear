@@ -42,6 +42,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { continuationPath } from "@/lib/student-profile";
 import { resolveStudentLogin } from "@/lib/login-destination";
+import { certificateDescription, certificateUrl } from "@/lib/certificate-content";
 export const iconMap = {
   code: Code2,
   briefcase: BriefcaseBusiness,
@@ -478,8 +479,6 @@ export function Certificate({
   data?: CertificateData;
   draft?: { description: string; learner: string; course: string };
 }) {
-  const [origin, setOrigin] = useState("");
-  useEffect(() => setOrigin(window.location.origin), []);
   const boxRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   useEffect(() => {
@@ -532,14 +531,14 @@ export function Certificate({
           <div className="event-name">{data?.event_title ?? draft?.course ?? "Hack the Future – Student Hackathon"}</div>
           <p className="cert-organizer">organized by <strong>{data?.organizer ?? "Acadear"}</strong></p>
           <p className="cert-description">
-            {draft?.description || "This certificate acknowledges your active participation, dedication and valuable contribution to the event."}
+            {draft?.description || certificateDescription(type, data?.score)}
           </p>
         </div>
         <div className="cert-details">
           <div>
             <CertIcon kind="date" />
             <p>
-              <span>Event Date</span>
+              <span>{data?.score ? "Completion Date" : "Event Date"}</span>
               <strong>{data ? data.event_dates || "—" : "16 Sep 2026 – 17 Sep 2026"}</strong>
             </p>
           </div>
@@ -572,18 +571,12 @@ export function Certificate({
           <CertSeal />
           <div className="cert-verification">
             <QRCodeSVG
-              value={`${origin}/verify-certificate?id=${certId}`}
+              value={certificateUrl(certId)}
               size={128}
               fgColor="currentColor"
               className="cert-qr"
+              marginSize={4}
             />
-            <p>
-              Scan to verify
-              <br />
-              this certificate
-              <br />
-              <em>{origin ? (new URL(origin).hostname.split(".")[0] ?? "acadear").replace(/^(id-)?preview--/, "") : "acadear"}/verify</em>
-            </p>
           </div>
         </footer>
         {!data && <div className="cert-demo">DEMO — NOT A REAL CERTIFICATE</div>}

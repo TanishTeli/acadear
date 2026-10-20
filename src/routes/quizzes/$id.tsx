@@ -45,6 +45,7 @@ function Play() {
   const [result, setResult] = useState<Result | null>(null);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  const [certificateId, setCertificateId] = useState<string | null>(null);
   const answersRef = useRef(answers);
   answersRef.current = answers;
 
@@ -62,6 +63,10 @@ function Play() {
     if (error) return setErr(error.message);
     const r = (data as unknown as Result[])[0];
     setResult(r ?? null);
+    if (user) {
+      const { data: certificate } = await supabase.from('certificates').select('id').eq('quiz_id', id).eq('user_id', user.id).is('canonical_certificate_id', null).maybeSingle();
+      setCertificateId(certificate?.id ?? null);
+    }
   };
 
   const next = () => {
@@ -153,7 +158,10 @@ function Play() {
                 </div>
               );
             })}
-            <Button onClick={start}>Try again</Button>
+            <div className="flex flex-wrap gap-3">
+              {certificateId && <Button asChild><Link to="/certificate/$id" params={{ id: certificateId }}>View certificate</Link></Button>}
+              <Button variant="outline" onClick={start}>Try again</Button>
+            </div>
           </div>
         ) : attempt && q ? (
           <div className="mt-8 rounded-xl border p-6">

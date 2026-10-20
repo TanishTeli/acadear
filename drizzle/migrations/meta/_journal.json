@@ -78,6 +78,13 @@
       "when": 1792459588830,
       "tag": "0010_student_team_invitations",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1792476779734,
+      "tag": "0011_single_quiz_certificate_and_name_search",
+      "breakpoints": true
     }
   ]
 }
