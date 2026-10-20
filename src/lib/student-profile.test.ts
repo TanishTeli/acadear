@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { blankProfile, profileSchema, publicProfileColumns, continuationPath } from "./student-profile";
+import { blankProfile, profileSchema, publicProfileColumns, continuationPath, profileCompletionPath } from "./student-profile";
 const valid = { ...blankProfile, gender: "Male" as const, display_name: "Tanish Teli", country: "India", region: "Maharashtra", city: "Mumbai", college: "Student College", course: "B.Tech", branch: "Computer Science", study_year: "2nd year", skills: ["React"], interests: ["Web Development"], phone: "+91 98765 43210" };
 describe("student profile rules", () => {
+  it("opens home after first-time profile completion", () => { expect(profileCompletionPath()).toBe("/"); expect(continuationPath()).toBe("/"); });
   it("requires name, location, academics, skills and interests", () => {
     for (const field of ["gender", "display_name", "country", "region", "city", "college", "course", "branch", "study_year", "skills", "interests"] as const) {
       expect(profileSchema.safeParse({ ...valid, [field]: Array.isArray(valid[field]) ? [] : "" }).success).toBe(false);
@@ -18,8 +19,8 @@ describe("student profile rules", () => {
   });
   it("preserves intended feature without accepting external destinations", () => {
     expect(continuationPath("/teams")).toBe("/teams");
-    expect(continuationPath("//evil.test")).toBe("/dashboard");
-    expect(continuationPath("/\\evil.test")).toBe("/dashboard");
+    expect(continuationPath("//evil.test")).toBe("/");
+    expect(continuationPath("/\\evil.test")).toBe("/");
   });
   it("keeps gender out of public student reads", () => {
     expect(publicProfileColumns.split(",")).not.toContain("gender");
