@@ -1,4 +1,7 @@
 # Acadear branding update
+## Returning-user login
+- [ ] Use saved profile completion instead of stale signup markers; new students finish details once and returning students open Home.
+- [ ] Run regression tests and verify returning-login and incomplete-profile behavior.
 ## Home after onboarding and team invitations
 - [x] Send first-time profile completion to home — destination test passed.
 - [x] Add real leader-to-student invitations with recipient accept/decline and an Open to collaborate switch.
