@@ -55,7 +55,7 @@ function Teams() {
       />
       <div className="site-container page-main">
         <div className="my-7 flex gap-2 border-b pb-3">
-          {["Students", "Teams"].map((t) => (
+          {(["Students", "Teams"] as const).map((t) => (
             <Button key={t} variant={tab === t ? "secondary" : "ghost"} onClick={() => setTab(t)}>
               <Users />
               {t}
