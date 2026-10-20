@@ -35,8 +35,8 @@ export function AccountPage({
   // Already signed in? Skip the login/signup forms entirely.
   useEffect(() => {
     if (reset) return;
-    supabase.auth.getSession().then(({ data }) => {
-      if (data.session?.user) return continueLogin(data.session.user.id);
+    supabase.auth.getSession().then(async ({ data }) => {
+      if (data.session?.user) await continueLogin(data.session.user.id);
     }).catch(() => setMsg({ ok: false, text: "Your student details could not be checked. Please try again." }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
