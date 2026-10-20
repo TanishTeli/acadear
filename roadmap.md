@@ -1,8 +1,8 @@
 # Acadear branding update
 ## Home after onboarding and team invitations
-- [ ] Send first-time profile completion to home.
-- [ ] Add real leader-to-student invitations with recipient accept/decline and an Open to collaborate switch.
-- [ ] Verify invitations, availability enforcement and onboarding destination.
+- [x] Send first-time profile completion to home — destination test passed.
+- [x] Add real leader-to-student invitations with recipient accept/decline and an Open to collaborate switch.
+- [ ] Verify signed-in invitation send/accept and profile save end-to-end — blocked: preview session minting denied; requesting user must sign in in preview. Fourteen focused tests and twenty-two routing tests passed; public profile and phone layout checked.
 ## Exact certificate artwork and opening sequence
 - [x] Use the supplied seal artwork without redrawing it and verify the certificate and PDF — downloaded and visually checked.
 - [x] Show the animation from the first app frame without flashing page content; verify cold and repeat opens — initial HTML and reload checked; phone-controlled native screen cannot be removed.
