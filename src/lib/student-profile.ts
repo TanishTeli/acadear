@@ -24,4 +24,5 @@ export const profileSchema = z.object({
 export type StudentProfileInput = z.infer<typeof profileSchema>;
 export const blankProfile = { gender: "" as unknown as StudentProfileInput["gender"], display_name: "", country: "", city: "", region: "", college: "", course: "", branch: "", study_year: "", bio: "", phone: "", skills: [], interests: [], portfolio_url: "", available: true, is_public: true } satisfies StudentProfileInput;
 export const publicProfileColumns = "id,display_name,college,country,city,region,course,branch,study_year,bio,skills,interests,portfolio_url,available" as const;
-export const continuationPath = (value?: string | null) => value && value.startsWith("/") && !value.startsWith("//") && !value.includes("\\") && !/^\/(login|signup|forgot-password|reset-password|profile-setup|my-profile)/.test(value) ? value : "/dashboard";
+export const continuationPath = (value?: string | null) => value && value.startsWith("/") && !value.startsWith("//") && !value.includes("\\") && !/^\/(login|signup|forgot-password|reset-password|profile-setup|my-profile)/.test(value) ? value : "/";
+export const profileCompletionPath = () => "/" as const;

@@ -1,4 +1,5 @@
 import { createFileRoute, Link, Outlet, useLocation } from "@tanstack/react-router";
+import { z } from "zod";
 import { useState } from "react";
 import { Search, Plus, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,7 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { getPublicStudents } from "@/lib/student-profile.functions";
 const studentOptions = queryOptions({ queryKey: ["public-students"], queryFn: () => getPublicStudents({ data: {} }) });
 export const Route = createFileRoute("/teams")({
+  validateSearch: z.object({ tab: z.enum(["Students", "Teams"]).optional().catch(undefined) }),
   loader: ({ context }) => context.queryClient.ensureQueryData(studentOptions),
   head: () =>
     pageHead(
@@ -27,7 +29,8 @@ export const Route = createFileRoute("/teams")({
 function Teams() {
   const [q, setQ] = useState("");
   const [role, setRole] = useState("All roles");
-  const [tab, setTab] = useState("Students");
+  const { tab: initialTab } = Route.useSearch();
+  const [tab, setTab] = useState(initialTab ?? "Students");
   const location = useLocation();
   const { data: realStudents } = useSuspenseQuery(studentOptions);
   const realList = realStudents.filter(s => `${s.display_name} ${s.college} ${s.skills.join(" ")} ${s.interests.join(" ")}`.toLowerCase().includes(q.toLowerCase()) && (role === "All roles" || s.skills.includes(role)));
@@ -52,7 +55,7 @@ function Teams() {
       />
       <div className="site-container page-main">
         <div className="my-7 flex gap-2 border-b pb-3">
-          {["Students", "Teams"].map((t) => (
+          {(["Students", "Teams"] as const).map((t) => (
             <Button key={t} variant={tab === t ? "secondary" : "ghost"} onClick={() => setTab(t)}>
               <Users />
               {t}

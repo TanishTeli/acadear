@@ -32,10 +32,11 @@ export function TeamHub() {
       return (teams ?? []).map((t) => ({
         ...t,
         members: (members ?? []).filter((m) => m.team_id === t.id),
-        requests: (requests ?? []).filter((r) => r.team_id === t.id && t.leader_id === user!.id),
+        requests: (requests ?? []).filter((r) => r.team_id === t.id && t.leader_id === user?.id),
       }));
     },
   });
+  const invitations = useQuery({ queryKey: ["teams", "invitations", user?.id], enabled, queryFn: async () => { const { data, error } = await supabase.rpc("my_team_invitations"); if (error) throw new Error(error.message); return data ?? []; } });
   const refresh = () => qc.invalidateQueries({ queryKey: ["teams"] });
   const act = async (p: PromiseLike<{ error: { message: string } | null }>) => {
     const { error } = await p;
@@ -69,6 +70,10 @@ export function TeamHub() {
   return (
     <div className="space-y-10">
       {msg && <p className="text-sm text-destructive">{msg}</p>}
+      <section className="space-y-4">
+        <h3 className="font-semibold">Team invitations</h3>
+        {invitations.isPending ? <p className="text-sm">Loading invitations…</p> : invitations.isError ? <p role="alert" className="text-sm text-destructive">Could not load invitations.</p> : !invitations.data?.length ? <p className="text-sm text-muted-foreground">No pending invitations.</p> : <div className="grid gap-5 md:grid-cols-2">{invitations.data.map(i => <article className="student-card" key={i.id}><h4 className="break-words font-semibold">{i.team_name}</h4><p className="mt-2 text-sm text-muted-foreground">Invited by {i.inviter_name}</p><p className="mt-2 break-words text-sm">{i.description}</p><div className="mt-4 flex flex-wrap gap-2"><Button size="sm" onClick={() => act(supabase.rpc("respond_team_invitation", { _invitation_id: i.id, _accept: true }))}>Accept invitation</Button><Button size="sm" variant="outline" onClick={() => act(supabase.rpc("respond_team_invitation", { _invitation_id: i.id, _accept: false }))}>Decline invitation</Button></div></article>)}</div>}
+      </section>
       <form onSubmit={create} className="grid gap-3 rounded-xl border p-5 md:grid-cols-2">
         <h3 className="font-semibold md:col-span-2">Create a team</h3>
         <input className="field" placeholder="Team name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required maxLength={100} />

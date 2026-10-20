@@ -603,6 +603,44 @@ export type Database = {
         }
         Relationships: []
       }
+      team_invitations: {
+        Row: {
+          created_at: string
+          id: string
+          invitee_id: string
+          inviter_id: string
+          responded_at: string | null
+          status: string
+          team_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          invitee_id: string
+          inviter_id: string
+          responded_at?: string | null
+          status?: string
+          team_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          invitee_id?: string
+          inviter_id?: string
+          responded_at?: string | null
+          status?: string
+          team_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_invitations_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       team_members: {
         Row: {
           display_name: string
@@ -763,6 +801,17 @@ export type Database = {
         Args: { _kind?: string; _opportunity_id: string; _user_id: string }
         Returns: string
       }
+      my_team_invitations: {
+        Args: never
+        Returns: {
+          description: string
+          id: string
+          inviter_name: string
+          status: string
+          team_id: string
+          team_name: string
+        }[]
+      }
       new_certificate_id: { Args: { _prefix: string }; Returns: string }
       notify: {
         Args: {
@@ -797,9 +846,17 @@ export type Database = {
         }[]
       }
       registration_count: { Args: { _id: string }; Returns: number }
+      respond_team_invitation: {
+        Args: { _accept: boolean; _invitation_id: string }
+        Returns: undefined
+      }
       save_student_profile: {
         Args: { _phone: string; _profile: Json }
         Returns: undefined
+      }
+      send_team_invitation: {
+        Args: { _invitee_id: string; _team_id: string }
+        Returns: string
       }
       start_quiz_attempt: { Args: { _quiz_id: string }; Returns: string }
       submit_quiz_attempt: {
